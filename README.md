@@ -11,15 +11,17 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
 
 - In jeder Zeile, jeder Spalte und jedem Farbbereich sitzt genau ein 🐶.
 - Zwei Doggys berühren sich nie, auch nicht schräg an der Ecke.
-- Antippen: leer → 🐾 (hier ist sicher kein Doggy) → 🐶 → leer. Über mehrere Felder wischen setzt überall 🐾.
-- ↩️ nimmt den letzten Zug zurück, 💡 zeigt einen Fehler oder den nächsten logischen Schritt.
+- Antippen: leer → 🐾 (hier ist sicher kein Doggy) → 🐶 → leer. Über mehrere leere Felder wischen setzt dort überall 🐾.
+- ↩️ nimmt den letzten Zug zurück. 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
 - Verstösst ein Doggy gegen eine Regel, wackelt er und knurrt.
 - Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 10×10.
 
 ## Für Eltern
 
-- 🏠 im Spiel führt zum Start. 🏠 **3 Sekunden halten** öffnet das Elternmenü: Ton, automatische Pfoten,
-  Übung wiederholen, eine Grösse zurück, Fortschritt zurücksetzen.
+- 🏠 im Spiel führt zum Start. 🏠 **3 Sekunden halten** öffnet das Elternmenü (auf Deutsch): Ton; automatische Pfoten
+  (Felder, die ein Doggy ausschliesst, bekommen selbst 🐾, das macht es leichter); Übung wiederholen;
+  eine Grösse zurück (zum Anfang der vorherigen Gittergrösse); Fortschritt zurücksetzen.
+- Das Spiel hat keine Zeitbegrenzung; wann Pause ist, bestimmen Sie.
 - 🔄 auf dem Startbildschirm beginnt ganz von vorne (mit Rückfrage).
 - ℹ️ auf dem Startbildschirm zeigt Anleitung und Hinweise auf Deutsch oder Englisch.
 
@@ -32,15 +34,14 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 - Privates, kostenloses Hobbyprojekt: keine Werbung, keine Käufe, kein Konto.
 - Die App sammelt keine Daten. Der Spielstand liegt nur im Browser des Geräts (localStorage);
   wer die Browserdaten löscht, setzt ihn zurück.
-- Die Seite wird über GitHub Pages ausgeliefert. Dabei verarbeitet GitHub technisch nötige Zugriffsdaten
+- Die Seite wird über den Hosting-Dienst GitHub Pages ausgeliefert. Beim Abrufen der Seite und ihrer Updates verarbeitet GitHub technisch nötige Zugriffsdaten
   (z.B. die IP-Adresse), siehe [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - Ohne Gewähr: keine Garantie für Fehlerfreiheit oder Verfügbarkeit, Nutzung auf eigene Verantwortung.
 - Das Spielprinzip folgt dem bekannten Rätseltyp «Star Battle»; keine Verbindung zu dessen Urhebern oder Verlagen.
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
+- Der Quellcode ist hier einsehbar; eine Lizenz zur Weiterverwendung ist damit nicht verbunden.
 
 ---
-
-<a id="english"></a>
 
 ## English
 
@@ -53,15 +54,17 @@ with patterns in addition to colours so it also works with red-green colour visi
 
 - Every row, every column and every colour region holds exactly one 🐶.
 - Two doggies never touch, not even diagonally at a corner.
-- Tap a square: empty → 🐾 (definitely no doggy here) → 🐶 → empty. Swipe across several squares to put 🐾 on all of them.
-- ↩️ undoes the last move, 💡 points out a mistake or shows the next logical step.
+- Tap a square: empty → 🐾 (definitely no doggy here) → 🐶 → empty. Swipe across several empty squares to put 🐾 on all of them.
+- ↩️ undoes the last move. 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
 - A doggy that breaks a rule wiggles and growls.
 - After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 10×10.
 
 ### For parents
 
-- 🏠 during a game goes back to the start screen. **Hold 🏠 for 3 seconds** to open the parent menu: sound,
-  automatic paws, repeat the tutorial, one size back, reset progress.
+- 🏠 during a game goes back to the start screen. **Hold 🏠 for 3 seconds** to open the parent menu: sound; automatic paws
+  (squares a doggy rules out get 🐾 automatically, which makes it easier); repeat the tutorial;
+  one size back (to the start of the previous grid size); reset progress.
+- The game has no time limit; you decide when to take a break.
 - 🔄 on the start screen starts over from the very beginning (asks first).
 - ℹ️ on the start screen shows the instructions and notes in German or English.
 - The parent menu itself is in German.
@@ -77,9 +80,10 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
   clearing the browser data resets it.
 - The site is served by GitHub Pages, which processes technically necessary access data
   (such as the IP address); see the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
-- Provided as is, without any warranty of correctness or availability; use at your own risk.
+- Provided “as is”, without any warranty of correctness or availability; use at your own risk.
 - The game follows the well-known puzzle type “Star Battle”; it is not affiliated with its creators or publishers.
   Emoji come from each device’s system font.
+- The source code is viewable here; this does not grant a licence to reuse it.
 
 ---
 
