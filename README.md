@@ -39,7 +39,7 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 - Ohne Gewähr: keine Garantie für Fehlerfreiheit oder Verfügbarkeit, Nutzung auf eigene Verantwortung.
 - Das Spielprinzip folgt dem bekannten Rätseltyp «Star Battle»; keine Verbindung zu dessen Urhebern oder Verlagen.
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
-- Lizenz: [CC BY-NC-SA 4.0](LICENSE). Weiterverwenden und verändern ist erlaubt, aber nicht gewerblich,
+- © 2026 Daniel Strathemeier. Lizenz: [CC BY-NC-SA 4.0](LICENSE). Weiterverwenden und verändern ist erlaubt, aber nicht gewerblich,
   mit Namensnennung und nur unter derselben Lizenz, also auch weiterhin mit offenem Quellcode.
 
 ---
@@ -84,7 +84,7 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
 - Provided “as is”, without any warranty of correctness or availability; use at your own risk.
 - The game follows the well-known puzzle type “Star Battle”; it is not affiliated with its creators or publishers.
   Emoji come from each device’s system font.
-- Licence: [CC BY-NC-SA 4.0](LICENSE). You may reuse and modify it, but not commercially, with attribution,
+- © 2026 Daniel Strathemeier. Licence: [CC BY-NC-SA 4.0](LICENSE). You may reuse and modify it, but not commercially, with attribution,
   and only under the same licence, so the source stays open.
 
 ---
