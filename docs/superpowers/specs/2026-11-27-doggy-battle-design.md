@@ -102,8 +102,11 @@ icons/
 
 - **Kein Menü, keine Levelauswahl.** Startbildschirm = grosser ▶️-Knopf, darunter das
   aktuelle Gitter als kleines Vorschaubild. Ein Tipp führt direkt ins laufende Rätsel.
-  Unten zwei kleine Knöpfe: 🏠 (3 s halten = Elternmenü) und 🔄 (ganz von vorne, zurück zur
-  Übung; erst nach Rückfrage mit ✅ / ❌, Einstellungen bleiben).
+  Oben der Titel «Doggy Battle» (für Eltern; das Kind braucht ihn nicht).
+  Unten drei kleine Knöpfe: 🏠 (3 s halten = Elternmenü), 🔄 (ganz von vorne, zurück zur
+  Übung; erst nach Rückfrage mit ✅ / ❌, Einstellungen bleiben) und ℹ️ (Anleitung und
+  Hinweise/Disclaimer für Eltern, Deutsch/Englisch umschaltbar, Standard nach Browsersprache;
+  Texte in `js/info.js`).
 - Nach dem Lösen: Freude-Animation (Doggys hüpfen, Konfetti in weichen Farben), Bellen, dann
   ein grosser ▶️-Knopf für das nächste Rätsel (kein automatischer Wechsel, damit er das gelöste
   Brett anschauen kann).

@@ -8,6 +8,7 @@ import { initSound, bark, testSound } from './sound.js';
 import { openMenu } from './menu.js';
 import { startTutorial } from './tutorial.js';
 import { onHold } from './hold.js';
+import { openInfo } from './info.js';
 
 const $ = (id) => document.getElementById(id);
 const LONG_PRESS_MS = 3000;
@@ -223,6 +224,7 @@ async function init() {
     buildGame();
     setupHome();
     setupRestart();
+    $('info').addEventListener('click', () => openInfo());
     $('play').addEventListener('click', startPlaying);
     $('next').addEventListener('click', () => {
       try { buildGame(); } catch (e) { showFailure(e); }
