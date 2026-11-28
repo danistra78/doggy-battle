@@ -35,7 +35,7 @@ export const TEXTS = {
         h: 'Hinweise',
         items: [
           'Privates, kostenloses Hobbyprojekt: keine Werbung, keine Käufe, kein Konto.',
-          'Weiterverwenden und verändern erlaubt unter CC BY-NC-SA 4.0: nicht gewerblich, mit Namensnennung und nur unter derselben Lizenz.',
+          'Freie Software unter der GNU GPL 3.0: weiterverwenden und verändern erlaubt; veränderte Versionen nur unter derselben Lizenz mit offenem Quellcode.',
           'Die App sammelt keine Daten. Der Spielstand liegt nur auf diesem Gerät; wer die Browserdaten löscht, setzt ihn zurück.',
           'Beim Abrufen der Seite und ihrer Updates verarbeitet der Hosting-Dienst GitHub Pages technisch nötige Zugriffsdaten (z.B. die IP-Adresse), siehe Datenschutzerklärung von GitHub.',
           'Ohne Gewähr: keine Garantie für Fehlerfreiheit oder Verfügbarkeit, Nutzung auf eigene Verantwortung.',
@@ -44,7 +44,7 @@ export const TEXTS = {
       },
     ],
     footer: `Version ${APP_VERSION}`,
-    source: 'Quellcode auf GitHub (CC BY-NC-SA 4.0)',
+    source: 'Quellcode auf GitHub (GPL 3.0)',
   },
   en: {
     title: 'Doggy Battle',
@@ -77,7 +77,7 @@ export const TEXTS = {
         h: 'Disclaimer',
         items: [
           'Private, free hobby project: no ads, no purchases, no account.',
-          'Reuse and modification allowed under CC BY-NC-SA 4.0: non-commercial, with attribution and only under the same licence.',
+          'Free software under the GNU GPL 3.0: reuse and modification allowed; modified versions only under the same licence, with the source code.',
           'The app collects no data. Progress is stored on this device only; clearing the browser data resets it.',
           'When the page and its updates are fetched, the hosting service GitHub Pages processes technically necessary access data (such as the IP address); see GitHub’s privacy statement.',
           'Provided “as is”, without any warranty of correctness or availability; use at your own risk.',
@@ -86,7 +86,7 @@ export const TEXTS = {
       },
     ],
     footer: `Version ${APP_VERSION}`,
-    source: 'Source code on GitHub (CC BY-NC-SA 4.0)',
+    source: 'Source code on GitHub (GPL 3.0)',
   },
 };
 

@@ -39,8 +39,8 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 - Ohne Gewähr: keine Garantie für Fehlerfreiheit oder Verfügbarkeit, Nutzung auf eigene Verantwortung.
 - Das Spielprinzip folgt dem bekannten Rätseltyp «Star Battle»; keine Verbindung zu dessen Urhebern oder Verlagen.
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
-- © 2026 Daniel Strathemeier. Lizenz: [CC BY-NC-SA 4.0](LICENSE). Weiterverwenden und verändern ist erlaubt, aber nicht gewerblich,
-  mit Namensnennung und nur unter derselben Lizenz, also auch weiterhin mit offenem Quellcode.
+- © 2026 Daniel Strathemeier. Lizenz: [GNU GPL 3.0 oder später](LICENSE). Weiterverwenden und verändern ist erlaubt;
+  wer eine veränderte Version weitergibt, muss sie unter derselben Lizenz mit offenem Quellcode weitergeben.
 
 ---
 
@@ -84,8 +84,8 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
 - Provided “as is”, without any warranty of correctness or availability; use at your own risk.
 - The game follows the well-known puzzle type “Star Battle”; it is not affiliated with its creators or publishers.
   Emoji come from each device’s system font.
-- © 2026 Daniel Strathemeier. Licence: [CC BY-NC-SA 4.0](LICENSE). You may reuse and modify it, but not commercially, with attribution,
-  and only under the same licence, so the source stays open.
+- © 2026 Daniel Strathemeier. Licence: [GNU GPL 3.0 or later](LICENSE). You may reuse and modify it;
+  anyone who distributes a modified version must do so under the same licence, with the source code.
 
 ---
 
@@ -99,6 +99,6 @@ npm test
 ```
 
 **Wichtig beim Ändern / When changing shipped files:** in `sw.js` die Konstante `CACHE` und in `js/version.js`
-`APP_VERSION` gemeinsam hochzählen (`doggy-v9` ↔ `9`), sonst behalten installierte Geräte die alten Dateien.
+`APP_VERSION` gemeinsam hochzählen (`doggy-v10` ↔ `10`), sonst behalten installierte Geräte die alten Dateien.
 Neue Dateien zusätzlich in `FILES` eintragen; `npm test` prüft beides.
 Bump `CACHE` in `sw.js` together with `APP_VERSION` in `js/version.js` and list new files in `FILES`.
