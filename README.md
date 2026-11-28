@@ -39,7 +39,8 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 - Ohne Gewähr: keine Garantie für Fehlerfreiheit oder Verfügbarkeit, Nutzung auf eigene Verantwortung.
 - Das Spielprinzip folgt dem bekannten Rätseltyp «Star Battle»; keine Verbindung zu dessen Urhebern oder Verlagen.
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
-- Der Quellcode ist hier einsehbar; eine Lizenz zur Weiterverwendung ist damit nicht verbunden.
+- Lizenz: [CC BY-NC-SA 4.0](LICENSE). Weiterverwenden und verändern ist erlaubt, aber nicht gewerblich,
+  mit Namensnennung und nur unter derselben Lizenz, also auch weiterhin mit offenem Quellcode.
 
 ---
 
@@ -83,7 +84,8 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
 - Provided “as is”, without any warranty of correctness or availability; use at your own risk.
 - The game follows the well-known puzzle type “Star Battle”; it is not affiliated with its creators or publishers.
   Emoji come from each device’s system font.
-- The source code is viewable here; this does not grant a licence to reuse it.
+- Licence: [CC BY-NC-SA 4.0](LICENSE). You may reuse and modify it, but not commercially, with attribution,
+  and only under the same licence, so the source stays open.
 
 ---
 
@@ -97,6 +99,6 @@ npm test
 ```
 
 **Wichtig beim Ändern / When changing shipped files:** in `sw.js` die Konstante `CACHE` und in `js/version.js`
-`APP_VERSION` gemeinsam hochzählen (`doggy-v8` ↔ `8`), sonst behalten installierte Geräte die alten Dateien.
+`APP_VERSION` gemeinsam hochzählen (`doggy-v9` ↔ `9`), sonst behalten installierte Geräte die alten Dateien.
 Neue Dateien zusätzlich in `FILES` eintragen; `npm test` prüft beides.
 Bump `CACHE` in `sw.js` together with `APP_VERSION` in `js/version.js` and list new files in `FILES`.
