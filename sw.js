@@ -1,4 +1,4 @@
-const CACHE = 'doggy-v7';
+const CACHE = 'doggy-v8';
 const FILES = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const FILES = [
   './js/generator.js',
   './js/geometry.js',
   './js/hold.js',
+  './js/info.js',
   './js/main.js',
   './js/menu.js',
   './js/palette.js',
