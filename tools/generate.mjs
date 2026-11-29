@@ -1,4 +1,4 @@
-// Rätselvorrat erzeugen: node tools/generate.mjs [--seed 1]
+// Rätselvorrat erzeugen: node tools/generate.mjs [--seed 1] [--size 11]
 // Verteilt einzelne Starts auf worker_threads. Reproduzierbar: Start k einer Grösse n hat
 // einen festen Seed, Ergebnisse werden in Reihenfolge von k ausgewertet.
 import { Worker, isMainThread, parentPort } from 'node:worker_threads';
@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { rng, generate, canonical } from '../js/generator.js';
 
 // [n, Anzahl, Datei, höchste erlaubte Solver-Stufe]
-const SIZES = [[4, 3, 'tutorial.json', 2], [5, 100], [6, 100], [7, 100], [8, 100], [9, 100], [10, 300]];
+const SIZES = [[4, 3, 'tutorial.json', 2], [5, 100], [6, 100], [7, 100], [8, 100], [9, 100], [10, 300], [11, 100], [12, 100]];
 const MAX_JOBS = 2_000_000;
 
 // Seed für Start k bei Grösse n
@@ -26,6 +26,9 @@ if (!isMainThread) {
   const si = args.indexOf('--seed');
   const seed = si >= 0 ? Number(args[si + 1]) : 1;
   if (!Number.isInteger(seed)) { console.error('--seed braucht eine ganze Zahl'); process.exit(1); }
+  const zi = args.indexOf('--size');
+  const only = zi >= 0 ? Number(args[zi + 1]) : null;
+  if (only !== null && !SIZES.some(([n]) => n === only)) { console.error(`--size: unbekannte Grösse ${args[zi + 1]}`); process.exit(1); }
   const outDir = new URL('../puzzles/', import.meta.url);
   mkdirSync(outDir, { recursive: true });
   const workers = Array.from({ length: Math.max(1, availableParallelism() - 1) },
@@ -67,6 +70,7 @@ if (!isMainThread) {
   });
 
   for (const [n, count, file = `${n}.json`, maxLevel = 5] of SIZES) {
+    if (only !== null && n !== only) continue;
     const t0 = performance.now();
     const { chosen, starts, okStarts } = await runSize(n, count, maxLevel);
     chosen.sort((a, b) => cmp(a.difficulty, b.difficulty)); // stabil: Reihenfolge der Starts

@@ -13,6 +13,8 @@ const pools = {
   8: pull('8.json'),
   9: pull('9.json'),
   10: pull('10.json'),
+  11: pull('11.json'),
+  12: pull('12.json'),
 };
 
 const KEY = 'doggyBattle.v1';
@@ -44,6 +46,7 @@ const baseSave = (over = {}) => ({
   current: null,
   settings: { ...defaultSettings },
   settingsRev: 2,
+  curveRev: 2,
   ...over,
 });
 
@@ -58,11 +61,13 @@ function isValidSolution(p) {
   return true;
 }
 
-test('CURVE: Abschnitte 4×4 bis 10×10, Tutorial zuerst, letzter unendlich', () => {
-  assert.deepEqual(CURVE.map(s => s.n), [4, 5, 6, 7, 8, 9, 10]);
+test('CURVE: Abschnitte 4×4 bis 12×12, Tutorial zuerst, nur letzter unendlich', () => {
+  assert.deepEqual(CURVE.map(s => s.n), [4, 5, 6, 7, 8, 9, 10, 11, 12]);
   assert.equal(CURVE[0].tutorial, true);
   assert.equal(CURVE[0].count, 3);
-  assert.equal(CURVE[6].count, Infinity);
+  assert.equal(CURVE[6].count, 10);
+  assert.equal(CURVE[7].count, 10);
+  assert.equal(CURVE[8].count, Infinity);
 });
 
 test('pickPuzzle: erster Index jedes Abschnitts ist das leichteste Rätsel', () => {
@@ -73,7 +78,7 @@ test('pickPuzzle: erster Index jedes Abschnitts ist das leichteste Rätsel', () 
 });
 
 test('pickPuzzle: Schwierigkeit steigt nicht fallend über Indizes (endliche Abschnitte)', () => {
-  CURVE.slice(0, 6).forEach((s, section) => {
+  CURVE.slice(0, -1).forEach((s, section) => {
     let prev = null;
     for (let i = 0; i < s.count; i++) {
       const p = pickPuzzle(pools, section, i);
@@ -94,11 +99,11 @@ test('pickPuzzle: endlicher Abschnitt gibt ein Original aus dem Pool zurück', (
   assert.ok(pools[6].some(q => q.id === p.id && q.regions === p.regions));
 });
 
-test('pickPuzzle: 10×10 bei Index len und len+1 liefert gültige, verschiedene, transformierte Rätsel', () => {
-  const pool = pools[10];
+test('pickPuzzle: 12×12 bei Index len und len+1 liefert gültige, verschiedene, transformierte Rätsel', () => {
+  const pool = pools[12];
   const len = pool.length;
-  const a = pickPuzzle(pools, 6, len);
-  const b = pickPuzzle(pools, 6, len + 1);
+  const a = pickPuzzle(pools, 8, len);
+  const b = pickPuzzle(pools, 8, len + 1);
 
   // Index len → pool[0] mit t = floor(len/len) % 8 = 1
   assert.equal(a.id, `${pool[0].id}-t1`);
@@ -106,8 +111,8 @@ test('pickPuzzle: 10×10 bei Index len und len+1 liefert gültige, verschiedene,
   assert.equal(b.id, `${pool[1].id}-t1`);
 
   for (const p of [a, b]) {
-    assert.equal(p.n, 10);
-    assert.equal(p.regions.length, 100);
+    assert.equal(p.n, 12);
+    assert.equal(p.regions.length, 144);
     assert.ok(isValidSolution(p));
   }
   assert.notEqual(a.regions, b.regions);
@@ -131,10 +136,15 @@ test('advance: innerhalb eines Abschnitts nur Index + 1', () => {
   assert.equal(next.totalSolved, 11);
 });
 
-test('advance: 10×10 verlässt den Abschnitt nie', () => {
-  let s = baseSave({ section: 6, index: 299 });
+test('advance: nach letztem 10×10 → 11×11, nach letztem 11×11 → 12×12', () => {
+  assert.deepEqual([advance(baseSave({ section: 6, index: 9 }))].map(s => [s.section, s.index]), [[7, 0]]);
+  assert.deepEqual([advance(baseSave({ section: 7, index: 9 }))].map(s => [s.section, s.index]), [[8, 0]]);
+});
+
+test('advance: 12×12 verlässt den Abschnitt nie', () => {
+  let s = baseSave({ section: 8, index: 299 });
   s = advance(s);
-  assert.equal(s.section, 6);
+  assert.equal(s.section, 8);
   assert.equal(s.index, 300);
   s = advance(s);
   assert.equal(s.index, 301);
@@ -278,4 +288,37 @@ test('load: mit settingsRev 2 bleibt eine bewusste Wahl Auto-Pfoten an erhalten'
   const s = memStorage();
   s.setItem(KEY, JSON.stringify(baseSave({ settings: { sound: true, autoMark: true } })));
   assert.equal(load(s).settings.autoMark, true);
+});
+
+test('load: alter Save (ohne curveRev) im Endlos-10×10 ab 10 gelösten steht beim letzten 10×10, current bleibt', () => {
+  const st = memStorage();
+  const current = { puzzle: { n: 10 }, cells: [] };
+  const old = baseSave({ section: 6, index: 57, totalSolved: 120, current });
+  delete old.curveRev;
+  st.setItem(KEY, JSON.stringify(old));
+  const got = load(st);
+  assert.equal(got.section, 6);
+  assert.equal(got.index, 9);
+  assert.equal(got.totalSolved, 120);
+  assert.deepEqual(got.current, current);
+  assert.equal(got.curveRev, 2);
+  assert.deepEqual([advance(got)].map(s => [s.section, s.index]), [[7, 0]]);
+});
+
+test('load: alter Save unter 10 im 10×10 oder in anderem Abschnitt bleibt unverändert', () => {
+  for (const over of [{ section: 6, index: 4 }, { section: 3, index: 12 }]) {
+    const st = memStorage();
+    const old = baseSave(over);
+    delete old.curveRev;
+    st.setItem(KEY, JSON.stringify(old));
+    const got = load(st);
+    assert.equal(got.section, over.section);
+    assert.equal(got.index, over.index);
+  }
+});
+
+test('load: Save mit curveRev 2 wird nicht migriert', () => {
+  const st = memStorage();
+  st.setItem(KEY, JSON.stringify(baseSave({ section: 6, index: 12 })));
+  assert.equal(load(st).index, 12);
 });

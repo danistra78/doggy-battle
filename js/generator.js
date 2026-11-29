@@ -2,7 +2,8 @@
 import { countSolutions, solveLogic, difficulty } from './solver.js';
 import { DOG } from './rules.js';
 
-const MAX_MOVES = 200;   // Umhänge-Versuche pro Start
+// Umhänge-Versuche pro Start; ab 11×11 braucht das Hill-Climbing deutlich mehr Schritte
+const maxMoves = n => (n <= 10 ? 200 : 1500);
 const COUNT_LIMIT = 40;  // Lösungszähler-Grenze für die Bewertung
 
 // mulberry32
@@ -124,7 +125,7 @@ export function generate(n, rand) {
   const puzzle = () => ({ n, regions: nameRegions(reg), solution: sol.slice() });
 
   let [cnt, neg, res] = score(puzzle());
-  for (let move = 0; move < MAX_MOVES && !(cnt === 1 && res.solved); move++) {
+  for (let move = 0; move < maxMoves(n) && !(cnt === 1 && res.solved); move++) {
     // Kandidaten: (Grenzzelle, Nachbarbereich), Doggy-Zellen nie
     const cand = [];
     for (let i = 0; i < N; i++) {

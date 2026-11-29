@@ -1,4 +1,4 @@
-const CACHE = 'doggy-v18';
+const CACHE = 'doggy-v19';
 const FILES = [
   './',
   './index.html',
@@ -23,6 +23,8 @@ const FILES = [
   './js/version.js',
   './js/wav.js',
   './puzzles/10.json',
+  './puzzles/11.json',
+  './puzzles/12.json',
   './puzzles/5.json',
   './puzzles/6.json',
   './puzzles/7.json',

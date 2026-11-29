@@ -8,7 +8,9 @@ export const CURVE = [
   { n: 7, count: 10 },
   { n: 8, count: 10 },
   { n: 9, count: 10 },
-  { n: 10, count: Infinity },
+  { n: 10, count: 10 },
+  { n: 11, count: 10 },
+  { n: 12, count: Infinity },
 ];
 
 const KEY = 'doggyBattle.v1';
@@ -16,6 +18,8 @@ const VERSION = 1;
 const DEFAULT_SETTINGS = { sound: true, autoMark: false };
 // Stand der Einstellungs-Standards; ältere Saves bekommen einmalig die neuen Standards
 const SETTINGS_REV = 2;
+// Stand der Kurve; Rev 2: 10×10 nicht mehr endlos, danach 11×11 und endlos 12×12
+const CURVE_REV = 2;
 
 // Standard-Save: frisch bei jedem Aufruf, damit nichts geteilt wird
 function defaultSave() {
@@ -27,6 +31,7 @@ function defaultSave() {
     current: null,
     settings: { ...DEFAULT_SETTINGS },
     settingsRev: SETTINGS_REV,
+    curveRev: CURVE_REV,
   };
 }
 
@@ -104,11 +109,15 @@ export function load(storage) {
   const merged = { ...DEFAULT_SETTINGS, ...settings };
   // Rev 2: Auto-Pfoten standardmässig aus (Spiel war damit zu einfach)
   if (data.settingsRev !== SETTINGS_REV) merged.autoMark = false;
+  // Curve-Rev 2: wer im alten Endlos-10×10 schon 10 gelöst hat, steht beim letzten 10×10 (laufendes Rätsel bleibt)
+  const moved = data.curveRev !== CURVE_REV && data.section === 6 && data.index >= 10 ? { index: 9 } : {};
   return {
     ...base,
     ...data,
+    ...moved,
     settings: merged,
     settingsRev: SETTINGS_REV,
+    curveRev: CURVE_REV,
   };
 }
 

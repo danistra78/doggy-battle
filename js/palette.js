@@ -2,10 +2,13 @@
 import { regionMap } from './rules.js';
 
 // Weiche Pastelle: Ausgangswerte aus einer früheren Zufallssuche, danach um ca. 20 % Sättigung verstärkt (Luma-Mischung).
-// Stand: L* 72-94, C* 30-45 (CIELab); Farbtöne rund ums Farbrad (max. 2 pro 40°-Fenster),
+// Stand: L* 72-94, C* 30-45 (CIELab); Farbtöne rund ums Farbrad (max. 2 pro 40°-Fenster bei den ersten 10, max. 3 bei allen 16),
 // Paar-ΔE >= 10 normal/deutan/protan, Kontrast >= 3:1 zu #4a4a4a, Nachbar-ΔE >= 20 bei eindeutiger Einfärbung aller Rätsel.
-export const PALETTE = ['#eeaf6d', '#77b5ff', '#bdfdc6', '#efa9cf', '#77ecff', '#f09eab', '#ffeea1', '#93ffe1', '#84ffff', '#e5a58e'];
-export const PATTERNS = ['dots', 'stripes', 'checks', 'waves', 'cross', 'diag', 'rings', 'zigzag', 'grid', 'none'];
+// Farben 11-16 (ab 11×11) per Zufallssuche gegen dieselben Kriterien ergänzt.
+export const PALETTE = ['#eeaf6d', '#77b5ff', '#bdfdc6', '#efa9cf', '#77ecff', '#f09eab', '#ffeea1', '#93ffe1', '#84ffff', '#e5a58e',
+  '#9694bb', '#e4eb7d', '#83c4ef', '#cfd998', '#8f94d9', '#d3817f'];
+export const PATTERNS = ['dots', 'stripes', 'checks', 'waves', 'cross', 'diag', 'rings', 'zigzag', 'grid', 'none',
+  'vstripes', 'antidiag', 'squares', 'bigdot', 'dashes', 'triangles'];
 
 const MATRIX = {
   deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
@@ -73,7 +76,8 @@ function distances() {
   return DIST;
 }
 
-// Eindeutige Farben: jeder Bereich bekommt einen eigenen Palettenindex (n <= 10).
+// Eindeutige Farben: jeder Bereich bekommt einen eigenen Palettenindex (n <= 16).
+// Bis 10 Bereiche nur die ersten 10 Farben, damit bestehende Rätsel gleich aussehen.
 // Deterministisches Backtracking (Bereiche nach Nachbarzahl absteigend, Farben nach Index);
 // die Schwelle für das minimale Nachbar-ΔE sinkt von 40 in Schritten von 5 bis 0,
 // die erste lösbare Schwelle gewinnt.
@@ -82,14 +86,15 @@ export function assignColors(puzzle) {
   const adj = adjacency(puzzle).map((s) => [...s]);
   const k = adj.length;
   if (k > PALETTE.length) throw new Error('Mehr Bereiche als Farben');
+  const m = Math.max(10, k);
   const order = adj.map((_, i) => i).sort((a, b) => adj[b].length - adj[a].length || a - b);
   for (let min = 40; min >= 0; min -= 5) {
     const out = new Array(k).fill(-1);
-    const used = new Array(PALETTE.length).fill(false);
+    const used = new Array(m).fill(false);
     const go = (pos) => {
       if (pos === k) return true;
       const reg = order[pos];
-      for (let c = 0; c < PALETTE.length; c++) {
+      for (let c = 0; c < m; c++) {
         if (used[c] || adj[reg].some((nb) => out[nb] >= 0 && DIST[c][out[nb]] < min)) continue;
         out[reg] = c; used[c] = true;
         if (go(pos + 1)) return true;

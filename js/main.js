@@ -36,7 +36,7 @@ function maybeTutorial() {
 }
 
 async function loadPools() {
-  const files = { 4: 'puzzles/tutorial.json', 5: 'puzzles/5.json', 6: 'puzzles/6.json', 7: 'puzzles/7.json', 8: 'puzzles/8.json', 9: 'puzzles/9.json', 10: 'puzzles/10.json' };
+  const files = { 4: 'puzzles/tutorial.json', 5: 'puzzles/5.json', 6: 'puzzles/6.json', 7: 'puzzles/7.json', 8: 'puzzles/8.json', 9: 'puzzles/9.json', 10: 'puzzles/10.json', 11: 'puzzles/11.json', 12: 'puzzles/12.json' };
   await Promise.all(Object.entries(files).map(async ([n, url]) => {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`${url}: ${res.status}`);
@@ -49,7 +49,7 @@ function persist() {
   store(localStorage, save);
 }
 
-// Punkte: Fortschritt im Abschnitt; 10x10 (endlos) zeigt je 5 Rätsel
+// Punkte: Fortschritt im Abschnitt; 12x12 (endlos) zeigt je 5 Rätsel
 function renderDots() {
   const { count } = CURVE[save.section];
   const total = count === Infinity ? 5 : count;

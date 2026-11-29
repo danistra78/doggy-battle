@@ -13,11 +13,11 @@ const lum = (hex) => {
 const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const sim = (hex, t) => (t === 'normal' ? [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) : simulate(hex, t));
 
-test('Palette und Muster: je 10, Muster verschieden', () => {
-  assert.equal(PALETTE.length, 10);
-  assert.equal(PATTERNS.length, 10);
-  assert.equal(new Set(PALETTE).size, 10);
-  assert.equal(new Set(PATTERNS).size, 10);
+test('Palette und Muster: je 16, Muster verschieden', () => {
+  assert.equal(PALETTE.length, 16);
+  assert.equal(PATTERNS.length, 16);
+  assert.equal(new Set(PALETTE).size, 16);
+  assert.equal(new Set(PATTERNS).size, 16);
   for (const c of PALETTE) assert.match(c, /^#[0-9a-f]{6}$/);
 });
 
@@ -31,8 +31,8 @@ test('simulate und deltaE: Grundverhalten', () => {
 });
 
 test('alle Paare: min(ΔE normal, deutan, protan) >= 10', () => {
-  for (let i = 0; i < 10; i++) {
-    for (let j = i + 1; j < 10; j++) {
+  for (let i = 0; i < PALETTE.length; i++) {
+    for (let j = i + 1; j < PALETTE.length; j++) {
       for (const t of ['normal', ...TYPES]) {
         const d = deltaE(sim(PALETTE[i], t), sim(PALETTE[j], t));
         assert.ok(d >= 10, `${PALETTE[i]} / ${PALETTE[j]} ${t}: ${d.toFixed(1)}`);
@@ -66,18 +66,20 @@ test('weiche Pastelle: Chroma >= 15 und ΔE zu Creme >= 15 (kein Grau, kein Fast
   }
 });
 
-test('Farbtöne: höchstens 2 Palettenfarben pro 40°-Fenster des CIELab-Farbtonwinkels', () => {
-  const hs = PALETTE.map(hue);
-  for (const start of hs) {
-    const n = hs.filter((h) => (h - start + 360) % 360 < 40).length;
-    assert.ok(n <= 2, `${n} Farben ab ${start.toFixed(0)} Grad`);
+test('Farbtöne pro 40°-Fenster des CIELab-Farbtonwinkels: erste 10 höchstens 2, alle 16 höchstens 3', () => {
+  for (const [list, max] of [[PALETTE.slice(0, 10), 2], [PALETTE, 3]]) {
+    const hs = list.map(hue);
+    for (const start of hs) {
+      const n = hs.filter((h) => (h - start + 360) % 360 < 40).length;
+      assert.ok(n <= max, `${n} Farben ab ${start.toFixed(0)} Grad`);
+    }
   }
 });
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../puzzles/${f}.json`, import.meta.url)));
 
 test('assignColors: eindeutige Farben, Nachbar-ΔE >= 20 (deutan/protan), deterministisch, alle Rätsel', () => {
-  for (const f of ['tutorial', 5, 6, 7, 8, 9, 10]) {
+  for (const f of ['tutorial', 5, 6, 7, 8, 9, 10, 11, 12]) {
     for (const p of load(f)) {
       const cols = assignColors(p);
       assert.deepEqual(assignColors(p), cols);

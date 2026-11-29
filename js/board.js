@@ -30,6 +30,12 @@ const PATTERN_SVG = {
   zigzag: `<path d="M0 8L6 2L12 8L18 2L24 8M0 20L6 14L12 20L18 14L24 20" ${S}/>`,
   grid: `<path d="M0 12H24M12 0V24" ${S}/>`,
   none: '',
+  vstripes: `<path d="M6 0V24M18 0V24" ${S}/>`,
+  antidiag: `<path d="M0 0L24 24M18 -6L30 6M-6 18L6 30" ${S}/>`,
+  squares: `<rect x="7" y="7" width="10" height="10" rx="1.5" ${S}/>`,
+  bigdot: '<circle cx="12" cy="12" r="4.5" fill="#4a4a4a" fill-opacity="0.24"/>',
+  dashes: `<path d="M3 6H9M15 18H21" ${S}/>`,
+  triangles: `<path d="M12 6L18 17H6Z" ${S} stroke-linejoin="round"/>`,
 };
 
 export function createBoard(svgEl, game, opts = {}) {
