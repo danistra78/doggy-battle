@@ -5,7 +5,7 @@ const SOURCE = 'https://github.com/danistra78/woofdoku';
 
 export const TEXTS = {
   de: {
-    title: 'Woofdoku',
+    title: 'Pfötli',
     subtitle: 'Logikrätsel mit Hunden',
     close: 'Schliessen',
     sections: [
@@ -47,7 +47,7 @@ export const TEXTS = {
     source: 'Quellcode auf GitHub (GPL 3.0)',
   },
   en: {
-    title: 'Woofdoku',
+    title: 'Pfötli',
     subtitle: 'A logic puzzle with dogs',
     close: 'Close',
     sections: [

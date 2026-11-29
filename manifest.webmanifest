@@ -1,6 +1,6 @@
 {
-  "name": "Woofdoku",
-  "short_name": "Woofdoku",
+  "name": "Pfötli",
+  "short_name": "Pfötli",
   "display": "standalone",
   "start_url": "./",
   "scope": "./",
