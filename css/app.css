@@ -23,6 +23,7 @@ svg.board {
   width: var(--side); height: var(--side); margin: 4px; overflow: visible;
   touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
+svg.board .gap { stroke: var(--bg); }
 svg.board text { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; dominant-baseline: auto; }
 
 /* Animationen: kurz und sanft */

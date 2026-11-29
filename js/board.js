@@ -6,6 +6,7 @@ import { regionOutline, cellAt, classifyGesture } from './geometry.js';
 const NS = 'http://www.w3.org/2000/svg';
 const CELL = 100;
 const LINE = '#4a4a4a';
+const BORDER = '#3b3366';
 
 const el = (name, attrs = {}, parent) => {
   const e = document.createElementNS(NS, name);
@@ -66,7 +67,7 @@ export function createBoard(svgEl, game, opts = {}) {
     el('path', { d, fill: PALETTE[c] }, g);
     if (PATTERNS[c] !== 'none') el('path', { d, fill: `url(#${uid}-p${c})` }, g);
     for (const i of cellsOf[r]) {
-      el('rect', { x: (i % n) * CELL, y: Math.floor(i / n) * CELL, width: CELL, height: CELL, fill: 'none', stroke: '#ffffff', 'stroke-opacity': 0.7, 'stroke-width': 2 }, g);
+      el('rect', { class: 'gap', x: (i % n) * CELL, y: Math.floor(i / n) * CELL, width: CELL, height: CELL, fill: 'none', stroke: '#f2efff', 'stroke-width': 8 }, g);
     }
   });
 
@@ -83,7 +84,7 @@ export function createBoard(svgEl, game, opts = {}) {
   }
 
   // dicke Bereichsgrenzen
-  const borders = el('g', { fill: 'none', stroke: LINE, 'stroke-width': 6, 'stroke-linejoin': 'round', 'pointer-events': 'none' }, svgEl);
+  const borders = el('g', { fill: 'none', stroke: BORDER, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none' }, svgEl);
   colors.forEach((_, r) => el('path', { d: regionOutline(puzzle, r, CELL, 18) }, borders));
 
   // Overlay über allem (Rahmen, Symbole); render() fasst es nie an
