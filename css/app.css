@@ -19,7 +19,7 @@ html, body {
 .btn:active { transform: scale(0.94); }
 .board-wrap { display: flex; justify-content: center; }
 svg.board {
-  display: block; --side: min(calc(100vw - 8px), calc(100vh - var(--bar) - 8px));
+  display: block; --side: min(calc(100vw - 8px), calc(100vh - var(--bar) - 8px), 800px);
   width: var(--side); height: var(--side); margin: 4px; overflow: visible;
   touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
@@ -85,10 +85,11 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--ink); background: transparent; }
 .dot.on { background: var(--ink); }
 #game svg.board {
+  /* höchstens 800px, damit es am grossen Monitor handlich bleibt */
   --side: min(calc(100vw - 8px - env(safe-area-inset-left) - env(safe-area-inset-right)),
-              calc(100vh - var(--bar) - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+              calc(100vh - var(--bar) - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 800px);
   --side: min(calc(100vw - 8px - env(safe-area-inset-left) - env(safe-area-inset-right)),
-              calc(100dvh - var(--bar) - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+              calc(100dvh - var(--bar) - 8px - env(safe-area-inset-top) - env(safe-area-inset-bottom)), 800px);
 }
 svg.board.locked { pointer-events: none; }
 .next {

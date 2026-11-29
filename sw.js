@@ -1,4 +1,4 @@
-const CACHE = 'doggy-v11';
+const CACHE = 'doggy-v12';
 const FILES = [
   './',
   './index.html',
