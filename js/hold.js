@@ -34,5 +34,13 @@ export function onHold(el, { ms, onTap = () => {}, onLong }) {
   el.addEventListener('pointercancel', stop);
   el.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   el.addEventListener('contextmenu', (e) => e.preventDefault());
-  el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(); } });
+  // Tastatur: kurz drücken → onTap, Taste ms lang halten → onLong (gleiche Sperre wie mit dem Finger)
+  const isKey = (e) => e.key === 'Enter' || e.key === ' ';
+  el.addEventListener('keydown', (e) => {
+    if (!isKey(e)) return;
+    e.preventDefault();
+    if (!e.repeat) start();
+  });
+  el.addEventListener('keyup', (e) => { if (isKey(e)) { e.preventDefault(); end(); } });
+  el.addEventListener('blur', stop);
 }
