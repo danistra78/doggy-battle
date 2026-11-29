@@ -46,6 +46,7 @@ test('Kontrast zu Symbolgrau #4a4a4a >= 3:1', () => {
 });
 
 const CREAM = '#fdf8ee';
+const LAVENDER = '#f2efff';
 const labOf = (hex) => {
   const [r, g, b] = sim(hex, 'normal').map(lin);
   const x = (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047;
@@ -61,6 +62,7 @@ test('weiche Pastelle: Chroma >= 15 und ΔE zu Creme >= 15 (kein Grau, kein Fast
   for (const c of PALETTE) {
     assert.ok(chroma(c) >= 15, `${c} Chroma ${chroma(c).toFixed(1)}`);
     assert.ok(deltaE(c, CREAM) >= 15, `${c} ΔE Creme ${deltaE(c, CREAM).toFixed(1)}`);
+    assert.ok(deltaE(c, LAVENDER) >= 15, `${c} ΔE Lavendel ${deltaE(c, LAVENDER).toFixed(1)}`);
   }
 });
 
