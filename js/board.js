@@ -7,6 +7,8 @@ const NS = 'http://www.w3.org/2000/svg';
 const CELL = 100;
 const LINE = '#4a4a4a';
 const BORDER = '#3b3366';
+const GAP = 8; // Lücke zwischen den Kacheln
+const TILE_R = 14; // Eckenradius der Kacheln (Bereichsrand 18 minus halbe Lücke)
 
 const el = (name, attrs = {}, parent) => {
   const e = document.createElementNS(NS, name);
@@ -15,7 +17,7 @@ const el = (name, attrs = {}, parent) => {
   return e;
 };
 
-// Muster: dezente, graue, durchscheinende Striche über der Pastellfläche; Kachel 24x24
+// Muster: dezente, graue, durchscheinende Striche über der Pastellfläche; gezeichnet in 24x24, als Kachel 25x25
 const S = 'stroke="#4a4a4a" stroke-opacity="0.28" stroke-width="2.5" stroke-linecap="round" fill="none"';
 const PATTERN_SVG = {
   dots: '<circle cx="6" cy="6" r="2.6" fill="#4a4a4a" fill-opacity="0.28"/><circle cx="18" cy="18" r="2.6" fill="#4a4a4a" fill-opacity="0.28"/>',
@@ -51,23 +53,21 @@ export function createBoard(svgEl, game, opts = {}) {
   const defs = el('defs', {}, svgEl);
   PATTERNS.forEach((name, c) => {
     if (name === 'none') return;
-    const p = el('pattern', { id: `${uid}-p${c}`, width: 24, height: 24, patternUnits: 'userSpaceOnUse' }, defs);
-    p.innerHTML = PATTERN_SVG[name];
+    // 25 teilt CELL: jede Kachel beginnt mit derselben Musterlage
+    const p = el('pattern', { id: `${uid}-p${c}`, width: 25, height: 25, patternUnits: 'userSpaceOnUse' }, defs);
+    p.innerHTML = `<g transform="scale(${25 / 24})">${PATTERN_SVG[name]}</g>`;
   });
 
   const cellsOf = colors.map(() => []);
   regions.forEach((r, i) => cellsOf[r].push(i));
 
+  // Kacheln: pro Feld ein abgerundetes Quadrat; die Lücken zeigen den Hintergrund
   const fills = el('g', {}, svgEl);
   colors.forEach((c, r) => {
-    const d = regionOutline(puzzle, r, CELL, 18);
-    const clip = el('clipPath', { id: `${uid}-c${r}` }, defs);
-    el('path', { d }, clip);
-    const g = el('g', { 'clip-path': `url(#${uid}-c${r})` }, fills);
-    el('path', { d, fill: PALETTE[c] }, g);
-    if (PATTERNS[c] !== 'none') el('path', { d, fill: `url(#${uid}-p${c})` }, g);
     for (const i of cellsOf[r]) {
-      el('rect', { class: 'gap', x: (i % n) * CELL, y: Math.floor(i / n) * CELL, width: CELL, height: CELL, fill: 'none', stroke: '#f2efff', 'stroke-width': 8 }, g);
+      const tile = { x: (i % n) * CELL + GAP / 2, y: Math.floor(i / n) * CELL + GAP / 2, width: CELL - GAP, height: CELL - GAP, rx: TILE_R };
+      el('rect', { ...tile, fill: PALETTE[c] }, fills);
+      if (PATTERNS[c] !== 'none') el('rect', { ...tile, fill: `url(#${uid}-p${c})` }, fills);
     }
   });
 
