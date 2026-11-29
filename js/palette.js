@@ -3,7 +3,7 @@ import { regionMap } from './rules.js';
 
 // Per Zufallssuche gewählt: weiche Pastelle (L* 72-94, Chroma 24-38), Farbtöne rund ums Farbrad (max. 2 pro 40°-Fenster),
 // Paar-ΔE >= 10 normal/deutan/protan, Kontrast >= 3:1 zu #4a4a4a, Nachbar-ΔE >= 20 bei eindeutiger Einfärbung aller Rätsel.
-export const PALETTE = ['#e5b079', '#80b4f5', '#c5facc', '#e6accc', '#87e8fa', '#e5a1ac', '#fdeeae', '#a1ffe2', '#95ffff', '#dca794'];
+export const PALETTE = ['#eeaf6d', '#77b5ff', '#bdfdc6', '#efa9cf', '#77ecff', '#f09eab', '#ffeea1', '#93ffe1', '#84ffff', '#e5a58e'];
 export const PATTERNS = ['dots', 'stripes', 'checks', 'waves', 'cross', 'diag', 'rings', 'zigzag', 'grid', 'none'];
 
 const MATRIX = {

@@ -61,6 +61,7 @@ test('weiche Pastelle: Chroma >= 15 und ΔE zu Creme >= 15 (kein Grau, kein Fast
   for (const c of PALETTE) {
     assert.ok(chroma(c) >= 15, `${c} Chroma ${chroma(c).toFixed(1)}`);
     assert.ok(deltaE(c, CREAM) >= 15, `${c} ΔE Creme ${deltaE(c, CREAM).toFixed(1)}`);
+    assert.ok(deltaE(c, '#f2efff') >= 15, `${c} ΔE Lavendel ${deltaE(c, '#f2efff').toFixed(1)}`);
   }
 });
 
