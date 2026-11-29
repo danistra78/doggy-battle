@@ -4,6 +4,7 @@ const FILES = [
   './index.html',
   './manifest.webmanifest',
   './css/app.css',
+  './fonts/fredoka.woff2',
   './js/board.js',
   './js/generator.js',
   './js/geometry.js',
