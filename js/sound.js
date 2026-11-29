@@ -1,4 +1,4 @@
-// Bellen und Knurren: einmal per Web Audio offline berechnet, als WAV über <audio> abgespielt.
+// Lösen (Glocken + Wuff) und Knurren: einmal per Web Audio offline berechnet, als WAV über <audio> abgespielt.
 // <audio> statt Live-Web-Audio, weil iOS Web Audio beim Stummschalter und ohne
 // Freischaltung im selben Tipp oft stumm lässt; <audio> spielt als Medienwiedergabe.
 import { encodeWav } from './wav.js';
@@ -51,11 +51,54 @@ function burst(c, out, t, dur, f0, f1, q, vol) {
   src.start(t, Math.random() * 0.5, dur + 0.05);
 }
 
+// Glockenton: Sinus mit leisen Obertönen, schneller Anschlag, weiches Ausklingen
+function bell(c, out, t, f, dur, vol) {
+  for (const [mult, v] of [[1, 1], [2, 0.25], [3, 0.08]]) {
+    const o = c.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = f * mult;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol * v, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(out);
+    o.start(t);
+    o.stop(t + dur + 0.02);
+  }
+}
+
+// Freundliches «Wuff»: stimmhaft (Sägezahn), Tonhöhe steigt kurz und fällt, durch Formant-Filter
+function woof(c, out, t, f0, vol) {
+  const dur = 0.16;
+  const o = c.createOscillator();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(f0 * 1.25, t + 0.03);
+  o.frequency.exponentialRampToValueAtTime(f0 * 0.6, t + dur);
+  const bp = c.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.Q.value = 1.2;
+  bp.frequency.setValueAtTime(900, t);
+  bp.frequency.exponentialRampToValueAtTime(500, t + dur);
+  const lp = c.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 2200;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+  g.gain.exponentialRampToValueAtTime(vol * 0.5, t + 0.08);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(bp).connect(lp).connect(g).connect(out);
+  o.start(t);
+  o.stop(t + dur + 0.02);
+}
+
 // Klang auf out ab Zeit t planen
 export function schedule(c, out, kind, t) {
   if (kind === 'happy') {
-    burst(c, out, t, 0.14, 500, 1100, 4, 1);
-    burst(c, out, t + 0.24, 0.16, 600, 1300, 4, 1);
+    // Gelöst: drei aufsteigende Glockentöne (E-G-C), dann ein Wuff
+    [659.25, 783.99, 1046.5].forEach((f, i) => bell(c, out, t + i * 0.1, f, 0.3, 0.22));
+    woof(c, out, t + 0.41, 460, 0.5);
   } else {
     // Knurren: tief klingen, aber im Bereich, den kleine Lautsprecher wiedergeben
     burst(c, out, t, 0.5, 420, 260, 2.5, 1);

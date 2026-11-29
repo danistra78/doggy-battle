@@ -103,6 +103,6 @@ npm test
 ```
 
 **Wichtig beim Ändern / When changing shipped files:** in `sw.js` die Konstante `CACHE` und in `js/version.js`
-`APP_VERSION` gemeinsam hochzählen (`doggy-v14` ↔ `14`), sonst behalten installierte Geräte die alten Dateien.
+`APP_VERSION` gemeinsam hochzählen (`doggy-v15` ↔ `15`), sonst behalten installierte Geräte die alten Dateien.
 Neue Dateien zusätzlich in `FILES` eintragen; `npm test` prüft beides.
 Bump `CACHE` in `sw.js` together with `APP_VERSION` in `js/version.js` and list new files in `FILES`.
