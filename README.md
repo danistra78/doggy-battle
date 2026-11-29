@@ -2,6 +2,10 @@
 
 **Deutsch** · [English](#english)
 
+[![Tests](https://github.com/danistra78/doggy-battle/actions/workflows/test.yml/badge.svg)](https://github.com/danistra78/doggy-battle/actions/workflows/test.yml)
+
+<img src="docs/screenshot.png" alt="Spielbrett 6×6 mit Doggys und Pfoten / 6×6 board with doggies and paws" width="360">
+
 Logikrätsel mit Hunden für Kinder ab etwa 6 Jahren, gemacht fürs iPad. Spielbar ohne Lesen,
 mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geht.
 
