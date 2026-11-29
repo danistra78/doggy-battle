@@ -12,13 +12,17 @@ test('1x1-Bereich: Pfad mit 4 Bögen', () => {
   assert.match(d, /Z$/);
 });
 
-test('L-förmiger Bereich: 5 konvexe Bögen, 1 spitze Ecke', () => {
+test('L-förmiger Bereich: alle 6 Ecken gerundet, die konkave nach innen', () => {
   const puzzle = { n: 2, regions: 'AAAB' };
-  const d = regionOutline(puzzle, 0);
-  assert.equal(count(d, 'A'), 5);
-  // 6 Ecken insgesamt, davon 5 mit Bogen; die übrige ist spitz (nur L zur Ecke)
+  const d = regionOutline(puzzle, 0, 100, 18);
+  assert.equal(count(d, 'A'), 6);
   assert.equal(count(d, 'L'), 6);
-  assert.equal(count(d, 'L') - count(d, 'A'), 1);
+  assert.equal(count(d, ' 0 0 1 '), 5); // konvex
+  assert.equal(count(d, ' 0 0 0 '), 1); // konkav
+  // der konkave Bogen liegt genau auf dem konvexen Bogen des Nachbarn B an der Ecke (100,100)
+  const b = regionOutline(puzzle, 1, 100, 18);
+  assert.match(d, /L118 100A18 18 0 0 0 100 118/);
+  assert.match(b, /L100 118A18 18 0 0 1 118 100/);
 });
 
 test('Kontur skaliert mit Zellgrösse', () => {
