@@ -4,7 +4,7 @@ import { regionMap } from './rules.js';
 const LETTERS = 'ABCDEFGHIJ';
 const fmt = (v) => String(Math.round(v * 100) / 100);
 
-// SVG-Pfad der Kontur von Bereich r (Index 0..9 oder Buchstabe); radius in derselben Einheit wie cell. Konvexe Ecken gerundet (Bogen), konkave spitz.
+// SVG-Pfad der Kontur von Bereich r (Index 0..9 oder Buchstabe); radius in derselben Einheit wie cell. Alle Ecken gerundet: konvexe nach aussen, konkave nach innen (deckt sich mit dem Bogen des Nachbarbereichs).
 export function regionOutline(puzzle, r, cell = 1, radius = 0.18) {
   const { n } = puzzle;
   const m = regionMap(puzzle);
@@ -70,11 +70,8 @@ export function regionOutline(puzzle, r, cell = 1, radius = 0.18) {
     for (let s = 1; s <= c; s++) {
       const v = pts[s % c], p = pts[s - 1], q = pts[(s + 1) % c];
       const d1 = dir(p[0], p[1], v[0], v[1]), d2 = dir(v[0], v[1], q[0], q[1]);
-      if (cross(d1, d2) > 0) {
-        d += `L${P(v[0] - d1[0] * rr, v[1] - d1[1] * rr)}A${fmt(radius)} ${fmt(radius)} 0 0 1 ${P(v[0] + d2[0] * rr, v[1] + d2[1] * rr)}`;
-      } else {
-        d += `L${P(v[0], v[1])}`;
-      }
+      const sweep = cross(d1, d2) > 0 ? 1 : 0;
+      d += `L${P(v[0] - d1[0] * rr, v[1] - d1[1] * rr)}A${fmt(radius)} ${fmt(radius)} 0 0 ${sweep} ${P(v[0] + d2[0] * rr, v[1] + d2[1] * rr)}`;
     }
     d += 'Z';
   }
