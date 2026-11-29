@@ -165,10 +165,11 @@ function setupRestart() {
 function confirmRestart(onYes) {
   const dlg = document.createElement('dialog');
   dlg.className = 'ask';
+  dlg.setAttribute('aria-label', 'Ganz von vorne anfangen?');
   const q = document.createElement('div');
   q.className = 'ask-q';
   q.textContent = '🔄';
-  q.setAttribute('aria-label', 'Ganz von vorne anfangen?');
+  q.setAttribute('aria-hidden', 'true');
   const row = document.createElement('div');
   row.className = 'ask-row';
   const mk = (label, aria, fn) => {
@@ -180,7 +181,10 @@ function confirmRestart(onYes) {
     b.addEventListener('click', () => { dlg.close(); fn?.(); });
     return b;
   };
-  row.append(mk('✅', 'Ja, von vorne', onYes), mk('❌', 'Nein'));
+  const no = mk('❌', 'Nein');
+  // Fokus auf die sichere Wahl: ein versehentliches Enter löscht nichts
+  no.autofocus = true;
+  row.append(mk('✅', 'Ja, von vorne', onYes), no);
   dlg.append(q, row);
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg);

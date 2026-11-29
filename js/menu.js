@@ -10,6 +10,7 @@ const el = (tag, attrs = {}, ...kids) => {
 // actions: { toggle(key), repeatTutorial(), stepBack(), resetAll(), testSound() }; getSave() liefert den aktuellen Save
 export function openMenu(getSave, actions) {
   const dlg = el('dialog', { className: 'menu' });
+  dlg.setAttribute('aria-label', 'Elternmenü');
   const body = el('div', { className: 'menu-body' });
   dlg.append(body);
 
@@ -17,6 +18,8 @@ export function openMenu(getSave, actions) {
   const row = (label, input) => el('label', { className: 'menu-row' }, el('span', {}, label), input);
   const check = (key, label) => {
     const cb = el('input', { type: 'checkbox', checked: !!getSave().settings[key] });
+    // Safari 17.4+ zeigt einen iOS-Schalter, andere Browser die Checkbox
+    cb.setAttribute('switch', '');
     cb.addEventListener('change', () => actions.toggle(key, cb.checked));
     return row(label, cb);
   };

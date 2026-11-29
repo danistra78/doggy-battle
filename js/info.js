@@ -106,8 +106,15 @@ export function openInfo(lang = defaultLang()) {
   dlg.setAttribute('aria-labelledby', 'info-title');
   const body = el('div', { className: 'menu-body info-body' });
   dlg.append(body);
-  // Antippen ausserhalb schliesst (dialog.info hat kein Padding, also nur der Hintergrund)
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  // Antippen ausserhalb schliesst; Drücken und Loslassen müssen beide ausserhalb liegen,
+  // sonst schliesst ein Markieren von Text, das auf dem Hintergrund endet
+  const outside = (e) => {
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let downOutside = false;
+  dlg.addEventListener('pointerdown', (e) => { downOutside = outside(e); });
+  dlg.addEventListener('pointerup', (e) => { if (downOutside && outside(e)) dlg.close(); downOutside = false; });
 
   const button = (cls, label, fn) => {
     const b = el('button', { type: 'button', className: cls }, label);

@@ -44,6 +44,7 @@ export function createBoard(svgEl, game, opts = {}) {
   svgEl.replaceChildren();
   svgEl.setAttribute('viewBox', `0 0 ${size} ${size}`);
   svgEl.setAttribute('role', 'img');
+  svgEl.setAttribute('aria-label', 'Spielbrett');
   svgEl.classList.add('board');
 
   const defs = el('defs', {}, svgEl);
