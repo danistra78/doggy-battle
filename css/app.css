@@ -99,7 +99,7 @@ button { font-family: inherit; }
   .dots { gap: 6px; }
   .dot { width: 14px; height: 14px; }
 }
-.dot { width: 18px; height: 18px; border-radius: 50%; border: 0; background: #ddd8ff; }
+.dot { width: 18px; height: 18px; border-radius: 50%; border: 0; background: #c9c2f5; }
 .dot.on { background: #7c6cff; }
 #game svg.board {
   /* höchstens 800px, damit es am grossen Monitor handlich bleibt */
@@ -122,8 +122,8 @@ svg.board.locked { pointer-events: none; }
 .btn.hold { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .btn.hold.holding { animation: hold-fill var(--hold-ms, 3000ms) linear forwards; }
 @keyframes hold-fill {
-  from { box-shadow: inset 0 0 0 0 #ddd8ff, 0 6px 16px rgba(59, 51, 102, 0.15); }
-  to { box-shadow: inset 0 0 0 32px #ddd8ff, 0 6px 16px rgba(59, 51, 102, 0.15); }
+  from { box-shadow: inset 0 0 0 0 #cfc8ff, 0 6px 16px rgba(59, 51, 102, 0.15); }
+  to { box-shadow: inset 0 0 0 32px #cfc8ff, 0 6px 16px rgba(59, 51, 102, 0.15); }
 }
 
 /* Rückfrage «ganz von vorne» */
@@ -162,7 +162,7 @@ dialog.info[open] { display: flex; flex-direction: column; }
 .info-lang { display: flex; gap: 12px; justify-content: center; align-items: center; }
 .btn.info-x { margin-left: auto; }
 .info-lang .lang:first-child { margin-left: auto; }
-.menu-btn.lang.on { background: var(--ink); color: #fff; }
+.menu-btn.lang.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .info-title { margin: 8px 0 0; font-size: 30px; text-align: center; }
 .info-sub { margin: 0; text-align: center; }
 .info-body h3 { margin: 12px 0 0; font-size: 22px; }
