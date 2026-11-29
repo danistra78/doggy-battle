@@ -1,11 +1,11 @@
 // Titel, Anleitung und Hinweise (Deutsch/Englisch) für den ℹ️-Dialog
 import { APP_VERSION } from './version.js';
 
-const SOURCE = 'https://github.com/danistra78/doggy-battle';
+const SOURCE = 'https://github.com/danistra78/woofdoku';
 
 export const TEXTS = {
   de: {
-    title: 'Doggy Battle',
+    title: 'Woofdoku',
     subtitle: 'Logikrätsel mit Hunden',
     close: 'Schliessen',
     sections: [
@@ -47,7 +47,7 @@ export const TEXTS = {
     source: 'Quellcode auf GitHub (GPL 3.0)',
   },
   en: {
-    title: 'Doggy Battle',
+    title: 'Woofdoku',
     subtitle: 'A logic puzzle with dogs',
     close: 'Close',
     sections: [

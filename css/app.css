@@ -78,10 +78,7 @@ button { font-family: inherit; }
   background: linear-gradient(90deg, #ff9db5, #ffd36e, #7fd8be, #8ab6ff); }
 .mascot { position: relative; font-size: clamp(64px, 11vh, 120px); line-height: 1;
   font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-.mascot .bubble { position: absolute; right: 92%; top: 8%; font-family: Fredoka, system-ui, sans-serif;
-  font-size: 20px; font-weight: 600; line-height: 1.2; color: var(--ink); background: #fff; padding: 8px 14px;
-  border-radius: 18px; white-space: nowrap; box-shadow: 0 4px 12px rgba(59, 51, 102, 0.15); }
-@media (max-height: 600px) { .mascot { font-size: clamp(48px, 9vh, 64px); } .mascot .bubble { font-size: 16px; padding: 6px 10px; } }
+@media (max-height: 600px) { .mascot { font-size: clamp(48px, 9vh, 64px); } }
 .btn { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .btn.big { width: 220px; height: 96px; border-radius: 48px; font-size: 56px; color: #fff;
   background: linear-gradient(135deg, #7c6cff, #a78bfa); box-shadow: 0 10px 24px rgba(124, 108, 255, 0.45); }

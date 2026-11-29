@@ -1,6 +1,6 @@
 {
-  "name": "Doggy Battle",
-  "short_name": "Doggy Battle",
+  "name": "Woofdoku",
+  "short_name": "Woofdoku",
   "display": "standalone",
   "start_url": "./",
   "scope": "./",
