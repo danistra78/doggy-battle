@@ -1,7 +1,8 @@
 // Rot-Grün-taugliche Pastellpalette: Farbe + Muster je Bereich
 import { regionMap } from './rules.js';
 
-// Per Zufallssuche gewählt: weiche Pastelle (L* 72-94, Chroma 24-38), Farbtöne rund ums Farbrad (max. 2 pro 40°-Fenster),
+// Weiche Pastelle: Ausgangswerte aus einer früheren Zufallssuche, danach um ca. 20 % Sättigung verstärkt (Luma-Mischung).
+// Stand: L* 72-94, C* 30-45 (CIELab); Farbtöne rund ums Farbrad (max. 2 pro 40°-Fenster),
 // Paar-ΔE >= 10 normal/deutan/protan, Kontrast >= 3:1 zu #4a4a4a, Nachbar-ΔE >= 20 bei eindeutiger Einfärbung aller Rätsel.
 export const PALETTE = ['#eeaf6d', '#77b5ff', '#bdfdc6', '#efa9cf', '#77ecff', '#f09eab', '#ffeea1', '#93ffe1', '#84ffff', '#e5a58e'];
 export const PATTERNS = ['dots', 'stripes', 'checks', 'waves', 'cross', 'diag', 'rings', 'zigzag', 'grid', 'none'];
