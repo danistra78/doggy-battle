@@ -1,7 +1,7 @@
 // Titel, Anleitung und Hinweise (Deutsch/Englisch) für den ℹ️-Dialog
 import { APP_VERSION } from './version.js';
 
-const SOURCE = 'https://github.com/danistra78/woofdoku';
+const SOURCE = 'https://github.com/danistra78/pfoetli';
 
 export const TEXTS = {
   de: {
