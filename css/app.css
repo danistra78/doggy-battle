@@ -73,7 +73,15 @@ body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .btn.big { width: 140px; height: 140px; font-size: 72px; box-shadow: 0 6px 0 rgba(74, 74, 74, 0.25); }
 #start svg.board.preview { --side: min(40vw, 30vh); width: var(--side); height: var(--side); margin: 0; pointer-events: none; }
 .actions { display: flex; gap: 12px; }
-.dots { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; max-width: 50%; }
+.dots { display: grid; grid-template-columns: repeat(var(--cols, 5), auto); gap: 10px; justify-content: center; }
+/* Schmale Handys: kleinere Knöpfe und Punkte, damit die Punkte nicht umbrechen */
+@media (max-width: 480px) {
+  .topbar { padding: 0 8px; gap: 8px; }
+  .topbar .actions { gap: 8px; }
+  .topbar .btn { width: 52px; height: 52px; min-width: 48px; min-height: 48px; font-size: 26px; }
+  .dots { gap: 6px; }
+  .dot { width: 14px; height: 14px; border-width: 2px; }
+}
 .dot { width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--ink); background: transparent; }
 .dot.on { background: var(--ink); }
 #game svg.board {

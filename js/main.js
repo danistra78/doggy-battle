@@ -56,6 +56,8 @@ function renderDots() {
   const filled = count === Infinity ? save.index % 5 : save.index;
   const dots = $('dots');
   dots.replaceChildren();
+  // höchstens 5 Punkte pro Reihe, also bei 8 oder 10 zwei gleichmässige Reihen
+  dots.style.setProperty('--cols', String(total > 5 ? Math.ceil(total / 2) : total));
   for (let i = 0; i < total; i++) {
     const d = document.createElement('span');
     d.className = i < filled ? 'dot on' : 'dot';
