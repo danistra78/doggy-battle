@@ -160,6 +160,8 @@ export function startTutorial(board, game, step, opts = {}) {
       t.textContent = '👆';
       hand.style.transition = 'none';
     }
+    // tippt so oft, wie nötig: leer → 🐾 → 🐶, also 2× nur für 🐶 auf leerem Feld
+    handIn.classList.toggle('tap2', dog && game.view(cell) === 'empty');
     const { x, y } = cellCenter(cell);
     hand.removeAttribute('display');
     hand.style.transform = `translate(${x}px, ${y}px)`;
