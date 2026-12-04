@@ -1,7 +1,7 @@
 // Geführte Übung: Regel-Animation (Geister-Doggys im Overlay), danach freies Brett mit Hand 👆.
 // Geister sind reine Overlay-Elemente und ändern game.cells nie.
 import { hint } from './solver.js';
-import { regionMap } from './rules.js';
+import { regionMap, DOG } from './rules.js';
 import { regionOutline } from './geometry.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -139,10 +139,20 @@ export function startTutorial(board, game, step, opts = {}) {
   }
 
   // ---- Hand ----
+  // Ziel-Geist unter der Hand: zeigt, ob 🐶 oder 🐾 ins Feld gehört (Antippen wechselt leer → 🐾 → 🐶)
+  let goal = null;
   function placeHand() {
     const h = hint(game);
     const cell = !h ? -1 : h.kind === 'error' ? h.cell : h.step.cell;
+    goal?.remove(); goal = null;
     if (cell < 0 || cell == null) { hand?.setAttribute('display', 'none'); return; }
+    const dog = h.kind === 'error' ? puzzle.solution[Math.floor(cell / n)] === cell % n : h.step.value === DOG;
+    if (dog || h.kind === 'step') {
+      const { x, y } = cellCenter(cell);
+      goal = el('text', { x, y, dy: '0.35em', 'font-size': dog ? 62 : 46, 'text-anchor': 'middle', opacity: 0.4, class: 'tut-goal' });
+      goal.textContent = dog ? '🐶' : '🐾';
+      layer.insertBefore(goal, hand);
+    }
     if (!hand) {
       hand = el('g', { class: 'tut-hand' }, layer);
       handIn = el('g', { class: 'tut-hand-in' }, hand);
