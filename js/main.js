@@ -235,7 +235,9 @@ async function init() {
     $('next').addEventListener('click', () => {
       try { buildGame(); } catch (e) { showFailure(e); }
     });
-    $('undo').addEventListener('click', () => { if (!solved) game.undo(); });
+    for (const id of ['undo', 'redo', 'clear']) {
+      $(id).addEventListener('click', () => { if (!solved) { clearTimeout(hintTimer); game[id](); } });
+    }
     $('hint').addEventListener('click', showHint);
     document.addEventListener('dblclick', (e) => e.preventDefault());
     showStart();

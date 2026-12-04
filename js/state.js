@@ -1,4 +1,4 @@
-// Spielzustand: Tippzyklus, Wischen, Rückgängig
+// Spielzustand: Tippzyklus, Wischen, Rückgängig/Wiederholen, Leeren
 import { EMPTY, MARK, DOG, autoMarks, conflicts, isSolved } from './rules.js';
 
 export class Game {
@@ -6,7 +6,8 @@ export class Game {
     this.puzzle = puzzle;
     this.cells = cells ?? new Uint8Array(puzzle.n * puzzle.n);
     this.autoMark = autoMark;
-    this.undoStack = [];
+    this.undoStack = []; // Einträge: [[i, alt, neu], ...]
+    this.redoStack = [];
     this.listeners = [];
     this.swipe = null;
     this._auto = null; // Cache von autoMarks, bei Änderung verworfen
@@ -40,7 +41,7 @@ export class Game {
     const old = this.cells[i];
     if (old === value) return;
     this.cells[i] = value;
-    this.undoStack.push([[i, old]]);
+    this._push([[i, old, value]]);
     this._changed();
   }
 
@@ -48,20 +49,47 @@ export class Game {
 
   swipeOver(i) {
     if (!this.swipe || this.view(i) !== 'empty') return;
-    this.swipe.push([i, EMPTY]);
+    this.swipe.push([i, EMPTY, MARK]);
     this.cells[i] = MARK;
     this._changed();
   }
 
   endSwipe() {
-    if (this.swipe && this.swipe.length) this.undoStack.push(this.swipe);
+    if (this.swipe && this.swipe.length) this._push(this.swipe);
     this.swipe = null;
+  }
+
+  // neuer Zug: Wiederholen verfällt
+  _push(entry) {
+    this.undoStack.push(entry);
+    this.redoStack = [];
+  }
+
+  // alle 🐾 und 🐶 weg, als ein Zug (↩️ holt alles zurück)
+  clear() {
+    const entry = [];
+    this.cells.forEach((v, i) => { if (v !== EMPTY) entry.push([i, v, EMPTY]); });
+    if (!entry.length) return false;
+    for (const [i] of entry) this.cells[i] = EMPTY;
+    this._push(entry);
+    this._changed();
+    return true;
   }
 
   undo() {
     const entry = this.undoStack.pop();
     if (!entry) return false;
     for (let k = entry.length - 1; k >= 0; k--) this.cells[entry[k][0]] = entry[k][1];
+    this.redoStack.push(entry);
+    this._changed();
+    return true;
+  }
+
+  redo() {
+    const entry = this.redoStack.pop();
+    if (!entry) return false;
+    for (const [i, , v] of entry) this.cells[i] = v;
+    this.undoStack.push(entry);
     this._changed();
     return true;
   }

@@ -30,11 +30,15 @@
     <div id="dots" class="dots" aria-hidden="true"></div>
     <div class="actions">
       <button id="undo" class="btn" aria-label="Rückgängig">↩️</button>
+      <button id="redo" class="btn" aria-label="Wiederholen">↪️</button>
+      <button id="clear" class="btn" aria-label="Brett leeren">🧹</button>
       <button id="hint" class="btn" aria-label="Hinweis">💡</button>
     </div>
   </div>
-  <div class="board-wrap"><svg id="board"></svg></div>
-  <button id="next" class="btn big next" aria-label="Weiter" hidden>▶️</button>
+  <div class="board-wrap">
+    <svg id="board"></svg>
+    <button id="next" class="btn big next" aria-label="Weiter" hidden>▶️</button>
+  </div>
 </main>
 <script type="module" src="js/main.js"></script>
 </body>

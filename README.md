@@ -16,7 +16,7 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
 - In jeder Zeile, jeder Spalte und jedem Farbbereich sitzt genau ein 🐶.
 - Zwei Doggys berühren sich nie, auch nicht schräg an der Ecke.
 - Antippen: leer → 🐾 (hier ist sicher kein Doggy) → 🐶 → leer. Über mehrere leere Felder wischen setzt dort überall 🐾.
-- ↩️ nimmt den letzten Zug zurück. 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
+- ↩️ nimmt den letzten Zug zurück, ↪️ holt ihn wieder. 🧹 leert das ganze Brett (↩️ holt alles zurück). 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
 - Verstösst ein Doggy gegen eine Regel, wackelt er und knurrt.
 - Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 10×10.
 
@@ -61,7 +61,7 @@ with patterns in addition to colours so it also works with red-green colour visi
 - Every row, every column and every colour region holds exactly one 🐶.
 - Two doggies never touch, not even diagonally at a corner.
 - Tap a square: empty → 🐾 (definitely no doggy here) → 🐶 → empty. Swipe across several empty squares to put 🐾 on all of them.
-- ↩️ undoes the last move. 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
+- ↩️ undoes the last move, ↪️ redoes it. 🧹 clears the whole board (↩️ brings it all back). 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
 - A doggy that breaks a rule wiggles and growls.
 - After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 10×10.
 
