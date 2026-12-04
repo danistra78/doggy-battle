@@ -25,7 +25,7 @@ export const TEXTS = {
       {
         h: 'Für Eltern',
         items: [
-          '🏠 im Spiel: zurück zum Start. 🏠 3 Sekunden halten: Elternmenü (Ton; automatische Pfoten: Felder, die ein Doggy ausschliesst, bekommen selbst 🐾, das macht es leichter; Übung wiederholen; eine Grösse zurück: zum Anfang der vorherigen Gittergrösse; Fortschritt zurücksetzen). Das Elternmenü ist auf Deutsch.',
+          '🏠 im Spiel: zurück zum Start. ⚙️ am Start oder 🏠 im Spiel 1 Sekunde halten: Elternmenü (Ton; automatische Pfoten: Felder, die ein Doggy ausschliesst, bekommen selbst 🐾, das macht es leichter; Übung wiederholen; eine Grösse zurück: zum Anfang der vorherigen Gittergrösse; Fortschritt zurücksetzen). Das Elternmenü ist auf Deutsch.',
           '🔄 auf dem Startbildschirm: ganz von vorne beginnen (mit Rückfrage).',
           'Installieren: Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach läuft das Spiel im Vollbild und auch offline.',
           'Das Spiel hat keine Zeitbegrenzung; wann Pause ist, bestimmen Sie.',
@@ -67,7 +67,7 @@ export const TEXTS = {
       {
         h: 'For parents',
         items: [
-          '🏠 during a game: back to the start screen. Hold 🏠 for 3 seconds: parent menu (sound; automatic paws: squares a doggy rules out get 🐾 automatically, which makes it easier; repeat the tutorial; one size back: to the start of the previous grid size; reset progress). The parent menu is in German.',
+          '🏠 during a game: back to the start screen. Hold ⚙️ on the start screen or 🏠 during a game for 1 second: parent menu (sound; automatic paws: squares a doggy rules out get 🐾 automatically, which makes it easier; repeat the tutorial; one size back: to the start of the previous grid size; reset progress). The parent menu is in German.',
           '🔄 on the start screen: start over from the very beginning (asks first).',
           'Install: open the page in Safari, Share → “Add to Home Screen”. The game then runs full screen and offline.',
           'The game has no time limit; you decide when to take a break.',
@@ -109,7 +109,7 @@ export const TEXTS = {
       {
         h: '给家长',
         items: [
-          '游戏中按 🏠：回到开始画面。按住 🏠 3 秒：家长菜单（声音；自动爪印：被小狗排除的格子自动放上 🐾，会更简单；重做练习；退回一个尺寸：回到上一个棋盘尺寸的开头；重置进度）。家长菜单只有德语。',
+          '游戏中按 🏠：回到开始画面。在开始画面按住 ⚙️ 或在游戏中按住 🏠 1 秒：家长菜单（声音；自动爪印：被小狗排除的格子自动放上 🐾，会更简单；重做练习；退回一个尺寸：回到上一个棋盘尺寸的开头；重置进度）。家长菜单只有德语。',
           '开始画面上的 🔄：从头开始（会先确认）。',
           '安装：在 Safari 中打开页面，点“分享”→“添加到主屏幕”。之后游戏可以全屏和离线运行。',
           '游戏没有时间限制，什么时候休息由您决定。',

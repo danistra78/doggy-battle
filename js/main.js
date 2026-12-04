@@ -11,7 +11,7 @@ import { onHold } from './hold.js';
 import { openInfo, icon } from './info.js';
 
 const $ = (id) => document.getElementById(id);
-const LONG_PRESS_MS = 3000;
+const LONG_PRESS_MS = 1000;
 const HINT_DELAY_MS = 1100;
 
 const pools = {};
@@ -145,7 +145,7 @@ function startPlaying() {
   if (!stopTutorial) maybeTutorial();
 }
 
-// 🏠 im Spiel: kurzer Druck = Startbildschirm, 3 s = Elternmenü; 🏠 unten am Start: 3 s = Elternmenü
+// 🏠 im Spiel: kurzer Druck = Startbildschirm, 1 s = Elternmenü; ⚙️ unten am Start: 1 s = Elternmenü
 function setupHome() {
   onHold($('home'), { ms: LONG_PRESS_MS, onTap: showStart, onLong: openParentMenu });
   onHold($('start-home'), { ms: LONG_PRESS_MS, onLong: openParentMenu });
@@ -168,7 +168,10 @@ function confirmRestart(onYes) {
   dlg.setAttribute('aria-label', 'Ganz von vorne anfangen?');
   const q = document.createElement('div');
   q.className = 'ask-q';
-  q.append(icon('restart'));
+  const txt = document.createElement('p');
+  txt.className = 'ask-text';
+  txt.textContent = 'Ganz von vorne anfangen? Alle gelösten Rätsel werden gelöscht.';
+  q.append(icon('restart'), txt);
   const row = document.createElement('div');
   row.className = 'ask-row';
   const mk = (label, aria, fn) => {
