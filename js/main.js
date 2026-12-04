@@ -8,7 +8,7 @@ import { initSound, bark, testSound } from './sound.js';
 import { openMenu } from './menu.js';
 import { startTutorial } from './tutorial.js';
 import { onHold } from './hold.js';
-import { openInfo } from './info.js';
+import { openInfo, icon } from './info.js';
 
 const $ = (id) => document.getElementById(id);
 const LONG_PRESS_MS = 3000;
@@ -168,23 +168,22 @@ function confirmRestart(onYes) {
   dlg.setAttribute('aria-label', 'Ganz von vorne anfangen?');
   const q = document.createElement('div');
   q.className = 'ask-q';
-  q.textContent = '🔄';
-  q.setAttribute('aria-hidden', 'true');
+  q.append(icon('restart'));
   const row = document.createElement('div');
   row.className = 'ask-row';
   const mk = (label, aria, fn) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'btn big';
-    b.textContent = label;
+    b.className = `btn big ${label}`;
+    b.append(icon(label));
     b.setAttribute('aria-label', aria);
     b.addEventListener('click', () => { dlg.close(); fn?.(); });
     return b;
   };
-  const no = mk('❌', 'Nein');
+  const no = mk('no', 'Nein');
   // Fokus auf die sichere Wahl: ein versehentliches Enter löscht nichts
   no.autofocus = true;
-  row.append(mk('✅', 'Ja, von vorne', onYes), no);
+  row.append(mk('yes', 'Ja, von vorne', onYes), no);
   dlg.append(q, row);
   dlg.addEventListener('close', () => dlg.remove());
   document.body.append(dlg);
@@ -218,7 +217,7 @@ function showFailure(e) {
   b.id = 'retry';
   b.className = 'btn big retry';
   b.setAttribute('aria-label', 'Neu laden');
-  b.textContent = '🔄';
+  b.append(icon('restart'));
   b.addEventListener('click', () => location.reload());
   document.body.append(b);
 }

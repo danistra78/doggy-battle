@@ -121,6 +121,13 @@ svg.board.locked { pointer-events: none; }
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .next { animation-name: fade-in; } }
 
+/* Knopf-Symbole (Sprite in index.html) */
+.ico { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
+.btn.big .ico { width: 48px; height: 48px; stroke-width: 2.8; }
+.btn.big.yes { background: linear-gradient(135deg, #2fb380, #6fd6b3); box-shadow: 0 10px 24px rgba(47, 179, 128, 0.4); }
+.btn.big.no { background: linear-gradient(135deg, #f0607f, #ff9db5); box-shadow: 0 10px 24px rgba(240, 96, 127, 0.4); }
+.ask-q .ico { width: 96px; height: 96px; stroke-width: 2.2; color: #7c6cff; }
+
 /* Halten: Knopf füllt sich, solange der Finger drauf bleibt */
 .btn.hold { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .btn.hold.holding { animation: hold-fill var(--hold-ms, 3000ms) linear forwards; }

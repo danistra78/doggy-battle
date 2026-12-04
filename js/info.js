@@ -94,6 +94,18 @@ export function defaultLang(languages = (typeof navigator !== 'undefined' && (na
   return languages.some((l) => /^de\b/i.test(l || '')) ? 'de' : 'en';
 }
 
+// Knopf-Symbol aus dem Sprite in index.html
+export function icon(name) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'ico');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(NS, 'use');
+  use.setAttribute('href', `#i-${name}`);
+  svg.append(use);
+  return svg;
+}
+
 const el = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
   Object.assign(e, props);
@@ -131,7 +143,7 @@ export function openInfo(lang = defaultLang()) {
       return b;
     };
     // ❌ oben immer sichtbar, damit auch ein Kind ohne Lesen und Scrollen hinausfindet
-    const x = button('btn info-x', '❌', () => dlg.close());
+    const x = button('btn info-x', icon('no'), () => dlg.close());
     x.setAttribute('aria-label', t.close);
     body.replaceChildren(
       el('div', { className: 'info-lang' }, langBtn('de', 'Deutsch'), langBtn('en', 'English'), x),
