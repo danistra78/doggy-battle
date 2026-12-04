@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CURVE, pickPuzzle, advance, stepBack, load, store, reset } from '../js/progress.js';
+import { CURVE, pickPuzzle, advance, stepBack, repeatTutorial, load, store, reset } from '../js/progress.js';
 import { transform } from '../js/generator.js';
 
 const pull = f => JSON.parse(readFileSync(new URL(`../puzzles/${f}`, import.meta.url), 'utf8'));
@@ -245,10 +245,6 @@ const badSaves = {
   'index als String': { index: '2' },
   'totalSolved -1': { totalSolved: -1 },
   'totalSolved als String': { totalSolved: '3' },
-  'current als Zahl': { current: 5 },
-  'current ohne puzzle': { current: { cells: [] } },
-  'current ohne cells': { current: { puzzle: {} } },
-  'current mit cells als String': { current: { puzzle: {}, cells: 'x' } },
 };
 
 for (const [name, bad] of Object.entries(badSaves)) {
@@ -258,6 +254,59 @@ for (const [name, bad] of Object.entries(badSaves)) {
     assert.deepEqual(load(s), baseSave());
   });
 }
+
+// Kaputtes laufendes Rätsel: nur current verwerfen, Fortschritt und Einstellungen bleiben
+const badCurrents = {
+  'current als Zahl': 5,
+  'current ohne puzzle': { cells: [] },
+  'current ohne cells': { puzzle: {} },
+  'current mit cells als String': { puzzle: {}, cells: 'x' },
+};
+for (const [name, current] of Object.entries(badCurrents)) {
+  test(`load: ${name} → nur current null, Fortschritt bleibt`, () => {
+    const s = memStorage();
+    const kept = baseSave({ section: 2, index: 3, totalSolved: 4, settings: { sound: false, autoMark: true } });
+    s.setItem(KEY, JSON.stringify({ ...kept, current }));
+    assert.deepEqual(load(s), kept);
+  });
+}
+
+test('Übung wiederholen: Stand wird gemerkt, nach der Übung geht es dort weiter', () => {
+  const current = { puzzle: { n: 8 }, cells: [1] };
+  let s = repeatTutorial(baseSave({ section: 4, index: 6, totalSolved: 40, current }));
+  assert.equal(s.section, 0);
+  assert.equal(s.index, 0);
+  assert.equal(s.current, null);
+  s = repeatTutorial(s); // nochmals mitten in der Übung: Rücksprung bleibt
+  for (let k = 0; k < CURVE[0].count; k++) s = advance(s);
+  assert.equal(s.section, 4);
+  assert.equal(s.index, 6);
+  assert.deepEqual(s.current, current);
+  assert.equal(s.totalSolved, 43);
+  assert.ok(!('resume' in s));
+});
+
+test('Übung wiederholen aus der ersten Übung: kein Rücksprung', () => {
+  const s = repeatTutorial(baseSave({ section: 0, index: 2 }));
+  assert.ok(!('resume' in s));
+  assert.equal(advance(advance(advance(s))).section, 1);
+});
+
+test('load: Rücksprung bleibt erhalten, kaputter wird verworfen', () => {
+  const s = memStorage();
+  const resume = { section: 3, index: 2, current: null };
+  s.setItem(KEY, JSON.stringify(baseSave({ resume })));
+  assert.deepEqual(load(s).resume, resume);
+  for (const bad of [{ section: 99, index: 0 }, { section: 0, index: 0 }, { section: 2, index: -1 }, 'x']) {
+    s.setItem(KEY, JSON.stringify(baseSave({ resume: bad })));
+    assert.ok(!('resume' in load(s)), JSON.stringify(bad));
+  }
+});
+
+test('load/store ohne Speicher (localStorage gesperrt): Standard und false', () => {
+  assert.deepEqual(load(null), baseSave());
+  assert.equal(store(null, baseSave()), false);
+});
 
 test('load: gültiger Save mit current-Objekt bleibt erhalten', () => {
   const s = memStorage();

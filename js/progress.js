@@ -64,6 +64,11 @@ export function advance(save) {
   const { section, index } = save;
   const { count } = CURVE[section];
   const last = count !== Infinity && index + 1 >= count;
+  // Ende der wiederholten Übung: zurück zum gemerkten Stand
+  if (last && save.resume) {
+    const { resume, ...rest } = save;
+    return { ...rest, ...resume, totalSolved: save.totalSolved + 1 };
+  }
 
   return {
     ...save,
@@ -85,6 +90,13 @@ export function stepBack(save) {
   };
 }
 
+// Übung von vorne; der bisherige Stand (samt laufendem Rätsel) wird gemerkt und folgt nach der Übung
+export function repeatTutorial(save) {
+  const resume = save.section === 0 ? save.resume
+    : { section: save.section, index: save.index, current: save.current };
+  return { ...save, section: 0, index: 0, current: null, ...(resume ? { resume } : {}) };
+}
+
 // Lädt den Save; bei fehlendem, kaputtem oder fremdem Eintrag der Standard
 export function load(storage) {
   let raw;
@@ -103,6 +115,9 @@ export function load(storage) {
   }
   if (!data || typeof data !== 'object' || data.version !== VERSION) return defaultSave();
   if (!isValidFields(data)) return defaultSave();
+  // kaputtes laufendes Rätsel oder kaputter Rücksprung: nur diese verwerfen, Fortschritt bleibt
+  if (!isValidCurrent(data.current)) data.current = null;
+  if ('resume' in data && !isValidResume(data.resume)) delete data.resume;
 
   const base = defaultSave();
   const settings = data.settings && typeof data.settings === 'object' ? data.settings : {};
@@ -121,19 +136,26 @@ export function load(storage) {
   };
 }
 
-// Prüft Abschnitt, Index, Zähler und current; sonst Standard
+const validPos = (section, index) =>
+  Number.isInteger(section) && section >= 0 && section < CURVE.length && Number.isInteger(index) && index >= 0;
+
+// Prüft Abschnitt, Index und Zähler; sonst Standard
 function isValidFields(d) {
-  const { section, index, totalSolved, current } = d;
-  if (!(Number.isInteger(section) && section >= 0 && section < CURVE.length)) return false;
-  if (!(Number.isInteger(index) && index >= 0)) return false;
-  if (!(Number.isInteger(totalSolved) && totalSolved >= 0)) return false;
-  if (current === null) return true;
-  return (
-    typeof current === 'object' &&
+  const { section, index, totalSolved } = d;
+  return validPos(section, index) && Number.isInteger(totalSolved) && totalSolved >= 0;
+}
+
+function isValidCurrent(current) {
+  return current === null || (
+    !!current && typeof current === 'object' &&
     current.puzzle !== undefined &&
     current.puzzle !== null &&
     Array.isArray(current.cells)
   );
+}
+
+function isValidResume(r) {
+  return !!r && typeof r === 'object' && r.section > 0 && validPos(r.section, r.index) && isValidCurrent(r.current ?? null);
 }
 
 // Speichert den Save; Rückgabe false bei Fehler (Quota, Privatmodus)

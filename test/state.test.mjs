@@ -139,3 +139,38 @@ test('Leeren: alles weg als ein Zug, Undo/Redo', () => {
   assert.equal(g.redo(), true);
   assert.ok(g.cells.every(v => v === EMPTY));
 });
+
+test('Zug während eines offenen Wischs: Wisch wird vorher als eigener Zug abgeschlossen', () => {
+  const g = new Game(FIX5);
+  const x = at(0, 0), y = at(0, 1);
+  g.beginSwipe();
+  g.swipeOver(x);
+  g.set(x, DOG); // z.B. Hinweis-Timer
+  g.swipeOver(y); // Wisch ist schon zu: läuft ins Leere
+  g.endSwipe();
+  assert.equal(g.cells[y], EMPTY);
+  g.undo(); assert.equal(g.cells[x], MARK);
+  g.undo(); assert.equal(g.cells[x], EMPTY);
+  assert.equal(g.undo(), false);
+});
+
+test('Rückgängig während eines offenen Wischs: Wiederholen bleibt möglich', () => {
+  const g = new Game(FIX5);
+  g.beginSwipe();
+  g.swipeOver(at(0, 0));
+  g.undo();
+  g.endSwipe();
+  assert.equal(g.cells[at(0, 0)], EMPTY);
+  assert.equal(g.redo(), true);
+  assert.equal(g.cells[at(0, 0)], MARK);
+});
+
+test('onChange liefert eine Abmeldung', () => {
+  const g = new Game(FIX5);
+  let calls = 0;
+  const off = g.onChange(() => calls++);
+  g.tap(0);
+  off();
+  g.tap(0);
+  assert.equal(calls, 1);
+});

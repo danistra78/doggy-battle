@@ -23,7 +23,7 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
 ## Für Eltern
 
 - 🏠 im Spiel führt zum Start. ⚙️ am Start oder 🏠 im Spiel **1 Sekunde halten** öffnet das Elternmenü (auf Deutsch): Ton; automatische Pfoten
-  (Felder, die ein Doggy ausschliesst, bekommen selbst 🐾, das macht es leichter); Übung wiederholen;
+  (Felder, die ein Doggy ausschliesst, bekommen selbst 🐾, das macht es leichter); Übung wiederholen (danach geht es beim bisherigen Rätsel weiter);
   eine Grösse zurück (zum Anfang der vorherigen Gittergrösse); Fortschritt zurücksetzen.
 - Das Spiel hat keine Zeitbegrenzung; wann Pause ist, bestimmen Sie.
 - 🔄 auf dem Startbildschirm beginnt ganz von vorne (mit Rückfrage).
@@ -68,7 +68,7 @@ with patterns in addition to colours so it also works with red-green colour visi
 ### For parents
 
 - 🏠 during a game goes back to the start screen. **Hold ⚙️ on the start screen or 🏠 during a game for 1 second** to open the parent menu: sound; automatic paws
-  (squares a doggy rules out get 🐾 automatically, which makes it easier); repeat the tutorial;
+  (squares a doggy rules out get 🐾 automatically, which makes it easier); repeat the tutorial (afterwards you continue where you left off);
   one size back (to the start of the previous grid size); reset progress.
 - The game has no time limit; you decide when to take a break.
 - 🔄 on the start screen starts over from the very beginning (asks first).

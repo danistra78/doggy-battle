@@ -2,7 +2,7 @@
 import { Game } from './state.js';
 import { createBoard } from './board.js';
 import { hint } from './solver.js';
-import { CURVE, advance, stepBack, load, store, reset } from './progress.js';
+import { CURVE, advance, stepBack, repeatTutorial, load, store, reset } from './progress.js';
 import { restoreGame } from './restore.js';
 import { initSound, bark, testSound } from './sound.js';
 import { openMenu } from './menu.js';
@@ -14,8 +14,10 @@ const $ = (id) => document.getElementById(id);
 const LONG_PRESS_MS = 1000;
 const HINT_DELAY_MS = 1100;
 
+// Zugriff auf localStorage kann schon selbst werfen (Cookies blockiert); load/store fangen null ab
+const storage = (() => { try { return localStorage; } catch { return null; } })();
 const pools = {};
-let save = load(localStorage);
+let save = load(storage);
 let game = null, board = null, prevBad = new Set(), solved = false, hintTimer = 0;
 let previewBoard = null;
 let stopTutorial = null, playing = false, introSeen = null; // introSeen: Rätsel-ID, dessen Regel-Animation lief
@@ -46,7 +48,7 @@ async function loadPools() {
 
 function persist() {
   save = { ...save, current: game.toJSON() };
-  store(localStorage, save);
+  store(storage, save);
 }
 
 // Punkte: Fortschritt im Abschnitt; 12x12 (endlos) zeigt je 5 Rätsel
@@ -106,7 +108,7 @@ function onSolved() {
   endTutorial();
   clearTimeout(hintTimer);
   save = advance(save);
-  store(localStorage, save);
+  store(storage, save);
   $('board').classList.add('locked');
   board.celebrate();
   bark('happy');
@@ -142,7 +144,7 @@ function showStart() {
 function startPlaying() {
   playing = true;
   show('game');
-  if (!stopTutorial) maybeTutorial();
+  maybeTutorial();
 }
 
 // 🏠 im Spiel: kurzer Druck = Startbildschirm, 1 s = Elternmenü; ⚙️ unten am Start: 1 s = Elternmenü
@@ -154,12 +156,15 @@ function setupHome() {
 // 🔄 am Start: ganz von vorne (zurück zur Übung), nur nach ✅; Einstellungen bleiben
 function setupRestart() {
   $('restart').addEventListener('click', () => {
-    confirmRestart(() => {
-      save = { ...reset(), settings: save.settings };
-      buildGame();
-      showStart();
-    });
+    confirmRestart(resetProgress);
   });
+}
+
+// Alles zurück auf Anfang, Einstellungen bleiben (🔄 am Start und Elternmenü)
+function resetProgress() {
+  save = { ...reset(), settings: save.settings };
+  buildGame();
+  showStart();
 }
 
 function confirmRestart(onYes) {
@@ -199,13 +204,17 @@ function openParentMenu() {
   openMenu(() => save, {
     toggle(key, value) {
       save = { ...save, settings: { ...save.settings, [key]: value } };
-      if (key === 'autoMark') { game.autoMark = value; board.render(); }
-      store(localStorage, save);
+      if (key === 'autoMark') {
+        game.autoMark = value;
+        board.render();
+        if (!$('start').hidden) showStart(); // Vorschau ist eine Kopie mit dem alten Wert
+      }
+      store(storage, save);
       if (key === 'sound' && value) bark('happy'); // Probeton beim Einschalten
     },
-    repeatTutorial() { apply({ ...save, section: 0, index: 0, current: null }); rebuild(); },
+    repeatTutorial() { apply(repeatTutorial(save)); rebuild(); },
     stepBack() { if (save.section === 0) return; apply(stepBack(save)); rebuild(); },
-    resetAll() { apply(reset()); rebuild(); },
+    resetAll: resetProgress,
     testSound,
   });
 }
@@ -241,7 +250,6 @@ async function init() {
       $(id).addEventListener('click', () => { if (!solved) { clearTimeout(hintTimer); game[id](); } });
     }
     $('hint').addEventListener('click', showHint);
-    document.addEventListener('dblclick', (e) => e.preventDefault());
     showStart();
   } catch (e) {
     showFailure(e);

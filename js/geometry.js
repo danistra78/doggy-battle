@@ -1,15 +1,13 @@
 // Reine Geometrie ohne DOM: Bereichskonturen und Gestenerkennung
 import { regionMap } from './rules.js';
 
-const LETTERS = 'ABCDEFGHIJ';
 const fmt = (v) => String(Math.round(v * 100) / 100);
 
-// SVG-Pfad der Kontur von Bereich r (Index 0..9 oder Buchstabe); radius in derselben Einheit wie cell. Alle Ecken gerundet: konvexe nach aussen, konkave nach innen (deckt sich mit dem Bogen des Nachbarbereichs).
+// SVG-Pfad der Kontur von Bereich r (Bereichsnummer wie in regionMap); radius in derselben Einheit wie cell. Alle Ecken gerundet: konvexe nach aussen, konkave nach innen (deckt sich mit dem Bogen des Nachbarbereichs).
 export function regionOutline(puzzle, r, cell = 1, radius = 0.18) {
   const { n } = puzzle;
   const m = regionMap(puzzle);
-  const id = typeof r === 'number' ? r : LETTERS.indexOf(r);
-  const mine = (row, col) => row >= 0 && col >= 0 && row < n && col < n && m[row * n + col] === id;
+  const mine = (row, col) => row >= 0 && col >= 0 && row < n && col < n && m[row * n + col] === r;
   const rr = radius / cell; // Radius (gleiche Einheit wie cell) in Zelleinheiten
   // Gerichtete Randkanten im Uhrzeigersinn (y nach unten), Bereich liegt rechts der Laufrichtung
   const out = new Map(); // "x,y" -> [[x2,y2], ...]

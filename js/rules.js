@@ -7,17 +7,17 @@ export function regionMap(puzzle) {
   return m;
 }
 
+// Die eine Regel: i und j teilen Zeile, Spalte oder Bereich (m = regionMap) oder berühren sich
+export function sees(n, m, i, j) {
+  const ir = Math.floor(i / n), ic = i % n, jr = Math.floor(j / n), jc = j % n;
+  return ir === jr || ic === jc || m[i] === m[j] || (Math.abs(ir - jr) <= 1 && Math.abs(ic - jc) <= 1);
+}
+
 // Nachbarn + Zeile + Spalte + Bereich von i, ohne i, sortiert
-export function influence(puzzle, i) {
+export function influence(puzzle, i, m = regionMap(puzzle)) {
   const { n } = puzzle;
-  const m = regionMap(puzzle);
-  const r = Math.floor(i / n), c = i % n;
   const out = [];
-  for (let j = 0; j < n * n; j++) {
-    if (j === i) continue;
-    const jr = Math.floor(j / n), jc = j % n;
-    if (jr === r || jc === c || m[j] === m[i] || (Math.abs(jr - r) <= 1 && Math.abs(jc - c) <= 1)) out.push(j);
-  }
+  for (let j = 0; j < n * n; j++) if (j !== i && sees(n, m, i, j)) out.push(j);
   return out;
 }
 
@@ -31,8 +31,7 @@ export function conflicts(puzzle, cells) {
   for (let a = 0; a < dogs.length; a++) {
     for (let b = a + 1; b < dogs.length; b++) {
       const i = dogs[a], j = dogs[b];
-      const ir = Math.floor(i / n), ic = i % n, jr = Math.floor(j / n), jc = j % n;
-      if (ir === jr || ic === jc || m[i] === m[j] || (Math.abs(ir - jr) <= 1 && Math.abs(ic - jc) <= 1)) {
+      if (sees(n, m, i, j)) {
         bad.add(i); bad.add(j);
       }
     }
@@ -43,9 +42,10 @@ export function conflicts(puzzle, cells) {
 // Leere Felder im Einfluss eines Doggys
 export function autoMarks(puzzle, cells) {
   const out = new Set();
+  const m = regionMap(puzzle);
   for (let i = 0; i < cells.length; i++) {
     if (cells[i] !== DOG) continue;
-    for (const j of influence(puzzle, i)) if (cells[j] === EMPTY) out.add(j);
+    for (const j of influence(puzzle, i, m)) if (cells[j] === EMPTY) out.add(j);
   }
   return out;
 }

@@ -67,7 +67,7 @@ export function startTutorial(board, game, step, opts = {}) {
   const { overlay, cellCenter } = board;
   const { puzzle } = game;
   const n = puzzle.n;
-  let stopped = false;
+  let stopped = false, unlisten = null;
   let timers = [];
   let catcher = null;
   let hand = null, handIn = null;
@@ -174,7 +174,8 @@ export function startTutorial(board, game, step, opts = {}) {
     clearTimers();
     removeCatcher();
     clear();
-    game.onChange(() => { if (!stopped) placeHand(); });
+    unlisten?.();
+    unlisten = game.onChange(() => { if (!stopped) placeHand(); });
     placeHand();
   }
 
@@ -201,6 +202,7 @@ export function startTutorial(board, game, step, opts = {}) {
   return function stop() {
     if (stopped) return;
     stopped = true;
+    unlisten?.();
     clearTimers();
     layer.remove();
   };

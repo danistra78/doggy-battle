@@ -1,6 +1,6 @@
 // Logik-Solver (fünf Regelstufen), Lösungszähler, Hinweise
 // Kandidat = Feld mit EMPTY; MARK gilt als ausgeschlossen.
-import { EMPTY, MARK, DOG, isSolved } from './rules.js';
+import { EMPTY, MARK, DOG, isSolved, sees } from './rules.js';
 
 // ---- Vorberechnung pro Puzzle (Cache nach n + regions) ----
 const cache = new Map();
@@ -26,8 +26,7 @@ function prep(puzzle) {
     const l = [];
     for (let j = 0; j < N; j++) {
       if (j === i) continue;
-      if (row[i] === row[j] || col[i] === col[j] || reg[i] === reg[j] ||
-          (Math.abs(row[i] - row[j]) <= 1 && Math.abs(col[i] - col[j]) <= 1)) {
+      if (sees(n, reg, i, j)) {
         infl[i * N + j] = 1; l.push(j);
       }
     }
