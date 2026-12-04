@@ -1,6 +1,6 @@
 {
-  "name": "Pfötli",
-  "short_name": "Pfötli",
+  "name": "Wuffi",
+  "short_name": "Wuffi",
   "display": "standalone",
   "start_url": "./",
   "scope": "./",

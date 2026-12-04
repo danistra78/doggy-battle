@@ -1,11 +1,11 @@
-// Titel, Anleitung und Hinweise (Deutsch/Englisch) für den ℹ️-Dialog
+// Titel, Anleitung und Hinweise (Deutsch/Englisch/Chinesisch) für den ℹ️-Dialog
 import { APP_VERSION } from './version.js';
 
 const SOURCE = 'https://github.com/danistra78/pfoetli';
 
 export const TEXTS = {
   de: {
-    title: 'Pfötli',
+    title: 'Wuffi',
     subtitle: 'Logikrätsel mit Hunden',
     close: 'Schliessen',
     sections: [
@@ -47,7 +47,7 @@ export const TEXTS = {
     source: 'Quellcode auf GitHub (GPL 3.0)',
   },
   en: {
-    title: 'Pfötli',
+    title: 'Wuffi',
     subtitle: 'A logic puzzle with dogs',
     close: 'Close',
     sections: [
@@ -88,10 +88,54 @@ export const TEXTS = {
     footer: `Version ${APP_VERSION}`,
     source: 'Source code on GitHub (GPL 3.0)',
   },
+  zh: {
+    title: 'Wuffi',
+    subtitle: '小狗逻辑谜题',
+    close: '关闭',
+    sections: [
+      {
+        h: '玩法',
+        items: [
+          '目标：每一行、每一列和每个颜色区域里都正好有一只 🐶。',
+          '两只小狗不能相邻，斜对角也不行。',
+          '点一下格子：空 → 🐾（这里肯定没有小狗）→ 🐶 → 空。',
+          '手指划过几个空格，就会在这些格子里都放上 🐾。',
+          '↩️ 撤销上一步，↪️ 恢复。🧹 清空整个棋盘（↩️ 可以全部恢复）。💡 指出错误，或者让下一个逻辑步骤闪一下，然后自动完成。',
+          '违反规则的小狗会摇晃并低声吼叫。',
+          '解开后小狗们会欢呼，▶️ 开始下一题。棋盘会从 4×4 逐步变大到 12×12。',
+          '每个颜色区域还有自己的图案，色弱的人也能分清。',
+        ],
+      },
+      {
+        h: '给家长',
+        items: [
+          '游戏中按 🏠：回到开始画面。按住 🏠 3 秒：家长菜单（声音；自动爪印：被小狗排除的格子自动放上 🐾，会更简单；重做练习；退回一个尺寸：回到上一个棋盘尺寸的开头；重置进度）。家长菜单只有德语。',
+          '开始画面上的 🔄：从头开始（会先确认）。',
+          '安装：在 Safari 中打开页面，点“分享”→“添加到主屏幕”。之后游戏可以全屏和离线运行。',
+          '游戏没有时间限制，什么时候休息由您决定。',
+        ],
+      },
+      {
+        h: '说明',
+        items: [
+          '私人免费业余项目：没有广告，没有购买，不需要账号。',
+          '基于 GNU GPL 3.0 的自由软件：允许使用和修改；修改后的版本只能以相同许可证并公开源代码发布。',
+          '本应用不收集任何数据。游戏进度只保存在这台设备上；清除浏览器数据会将其重置。',
+          '加载页面及其更新时，托管服务 GitHub Pages 会处理技术上必要的访问数据（例如 IP 地址），详见 GitHub 的隐私声明。',
+          '不提供任何保证：不保证没有错误或随时可用，使用风险自负。',
+          '游戏规则来自著名的谜题类型“Star Battle”（星战谜题），与其作者或出版商没有关系。',
+        ],
+      },
+    ],
+    footer: `版本 ${APP_VERSION}`,
+    source: 'GitHub 上的源代码（GPL 3.0）',
+  },
 };
 
+// Erste Sprache aus der Browserliste, die es gibt (de, zh); sonst Englisch
 export function defaultLang(languages = (typeof navigator !== 'undefined' && (navigator.languages || [navigator.language])) || []) {
-  return languages.some((l) => /^de\b/i.test(l || '')) ? 'de' : 'en';
+  const hit = languages.find((l) => /^(de|zh)\b/i.test(l || ''));
+  return hit ? hit.slice(0, 2).toLowerCase() : 'en';
 }
 
 // Knopf-Symbol aus dem Sprite in index.html
@@ -137,16 +181,19 @@ export function openInfo(lang = defaultLang()) {
   const render = (l, fromSwitch = false) => {
     const t = TEXTS[l];
     dlg.lang = l;
-    const langBtn = (code, label) => {
+    // kurze Beschriftung, damit drei Sprachen und ❌ auch auf schmalen Handys in eine Zeile passen
+    const langBtn = (code, label, name) => {
       const b = button('menu-btn lang' + (code === l ? ' on' : ''), label, () => render(code, true));
       b.setAttribute('aria-pressed', String(code === l));
+      b.setAttribute('aria-label', name);
+      b.lang = code;
       return b;
     };
     // ❌ oben immer sichtbar, damit auch ein Kind ohne Lesen und Scrollen hinausfindet
     const x = button('btn info-x', icon('no'), () => dlg.close());
     x.setAttribute('aria-label', t.close);
     body.replaceChildren(
-      el('div', { className: 'info-lang' }, langBtn('de', 'Deutsch'), langBtn('en', 'English'), x),
+      el('div', { className: 'info-lang' }, langBtn('de', 'DE', 'Deutsch'), langBtn('en', 'EN', 'English'), langBtn('zh', '中文', '中文'), x),
       el('h2', { className: 'info-title', id: 'info-title' }, `🐶 ${t.title}`),
       el('p', { className: 'info-sub' }, t.subtitle),
       ...t.sections.flatMap((s) => [
