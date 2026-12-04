@@ -1,7 +1,7 @@
 // Titel, Anleitung und Hinweise (Deutsch/Englisch/Chinesisch) für den ℹ️-Dialog
 import { APP_VERSION } from './version.js';
 
-const SOURCE = 'https://github.com/danistra78/pfoetli';
+const SOURCE = 'https://github.com/danistra78/wuffwuff';
 
 export const TEXTS = {
   de: {

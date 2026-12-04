@@ -2,14 +2,14 @@
 
 **Deutsch** · [English](#english)
 
-[![Tests](https://github.com/danistra78/pfoetli/actions/workflows/test.yml/badge.svg)](https://github.com/danistra78/pfoetli/actions/workflows/test.yml)
+[![Tests](https://github.com/danistra78/wuffwuff/actions/workflows/test.yml/badge.svg)](https://github.com/danistra78/wuffwuff/actions/workflows/test.yml)
 
 <img src="docs/screenshot.png" alt="Spielbrett 6×6 mit Doggys und Pfoten / 6×6 board with doggies and paws" width="360">
 
 Logikrätsel mit Hunden für Kinder ab etwa 6 Jahren, gemacht fürs iPad. Spielbar ohne Lesen,
 mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geht.
 
-👉 **Spielen:** https://danistra78.github.io/pfoetli/
+👉 **Spielen:** https://danistra78.github.io/wuffwuff/
 
 ## So wird gespielt
 
@@ -54,7 +54,7 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 A logic puzzle with dogs for children aged about 6 and up, made for the iPad. Playable without reading,
 with patterns in addition to colours so it also works with red-green colour vision deficiency.
 
-👉 **Play:** https://danistra78.github.io/pfoetli/
+👉 **Play:** https://danistra78.github.io/wuffwuff/
 
 ### How to play
 
