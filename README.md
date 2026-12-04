@@ -1,4 +1,4 @@
-# Pfötli 🐶
+# Wuffi 🐶
 
 **Deutsch** · [English](#english)
 
@@ -16,7 +16,7 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
 - In jeder Zeile, jeder Spalte und jedem Farbbereich sitzt genau ein 🐶.
 - Zwei Doggys berühren sich nie, auch nicht schräg an der Ecke.
 - Antippen: leer → 🐾 (hier ist sicher kein Doggy) → 🐶 → leer. Über mehrere leere Felder wischen setzt dort überall 🐾.
-- ↩️ nimmt den letzten Zug zurück. 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
+- ↩️ nimmt den letzten Zug zurück, ↪️ holt ihn wieder. 🧹 leert das ganze Brett (↩️ holt alles zurück). 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
 - Verstösst ein Doggy gegen eine Regel, wackelt er und knurrt.
 - Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 10×10.
 
@@ -27,7 +27,7 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
   eine Grösse zurück (zum Anfang der vorherigen Gittergrösse); Fortschritt zurücksetzen.
 - Das Spiel hat keine Zeitbegrenzung; wann Pause ist, bestimmen Sie.
 - 🔄 auf dem Startbildschirm beginnt ganz von vorne (mit Rückfrage).
-- ℹ️ auf dem Startbildschirm zeigt Anleitung und Hinweise auf Deutsch oder Englisch.
+- ℹ️ auf dem Startbildschirm zeigt Anleitung und Hinweise auf Deutsch, Englisch oder Chinesisch.
 
 ## Auf dem iPad installieren
 
@@ -45,7 +45,7 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
 - © 2026 Daniel Strathemeier. Lizenz: [GNU GPL 3.0 oder später](LICENSE). Weiterverwenden und verändern ist erlaubt;
   wer eine veränderte Version weitergibt, muss sie unter derselben Lizenz mit offenem Quellcode weitergeben.
-- Der Name «Pfötli» und das Logo sind nicht Teil der GPL-Lizenz. Veränderte Versionen müssen einen anderen Namen tragen.
+- Der Name «Wuffi» und das Logo sind nicht Teil der GPL-Lizenz. Veränderte Versionen müssen einen anderen Namen tragen.
 
 ---
 
@@ -61,7 +61,7 @@ with patterns in addition to colours so it also works with red-green colour visi
 - Every row, every column and every colour region holds exactly one 🐶.
 - Two doggies never touch, not even diagonally at a corner.
 - Tap a square: empty → 🐾 (definitely no doggy here) → 🐶 → empty. Swipe across several empty squares to put 🐾 on all of them.
-- ↩️ undoes the last move. 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
+- ↩️ undoes the last move, ↪️ redoes it. 🧹 clears the whole board (↩️ brings it all back). 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
 - A doggy that breaks a rule wiggles and growls.
 - After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 10×10.
 
@@ -72,7 +72,7 @@ with patterns in addition to colours so it also works with red-green colour visi
   one size back (to the start of the previous grid size); reset progress.
 - The game has no time limit; you decide when to take a break.
 - 🔄 on the start screen starts over from the very beginning (asks first).
-- ℹ️ on the start screen shows the instructions and notes in German or English.
+- ℹ️ on the start screen shows the instructions and notes in German, English or Chinese.
 - The parent menu itself is in German.
 
 ### Install on the iPad
@@ -91,7 +91,7 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
   Emoji come from each device’s system font.
 - © 2026 Daniel Strathemeier. Licence: [GNU GPL 3.0 or later](LICENSE). You may reuse and modify it;
   anyone who distributes a modified version must do so under the same licence, with the source code.
-- The name “Pfötli” and the logo are not covered by the GPL. Modified versions must use a different name.
+- The name “Wuffi” and the logo are not covered by the GPL. Modified versions must use a different name.
 
 ---
 

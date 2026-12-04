@@ -107,3 +107,35 @@ test('Wischen: Auto-Pfoten werden nicht zu Hand-Pfoten', () => {
   g.set(at(2, 2), EMPTY);
   assert.equal(g.view(auto), 'empty');
 });
+
+test('Redo: stellt Zug und Wisch wieder her, neuer Zug löscht Redo', () => {
+  const g = new Game(FIX5, undefined, false);
+  const a = at(0, 0), b = at(0, 1), c = at(0, 2);
+  assert.equal(g.redo(), false);
+  g.set(a, DOG);
+  g.beginSwipe(); g.swipeOver(b); g.swipeOver(c); g.endSwipe();
+  g.undo(); g.undo();
+  assert.deepEqual([a, b, c].map(i => g.view(i)), ['empty', 'empty', 'empty']);
+  assert.equal(g.redo(), true);
+  assert.equal(g.view(a), 'dog');
+  assert.equal(g.redo(), true);
+  assert.deepEqual([b, c].map(i => g.view(i)), ['mark', 'mark']);
+  assert.equal(g.redo(), false);
+  g.undo();
+  g.tap(at(1, 1));
+  assert.equal(g.redo(), false);
+});
+
+test('Leeren: alles weg als ein Zug, Undo/Redo', () => {
+  const g = new Game(FIX5);
+  assert.equal(g.clear(), false);
+  g.set(at(2, 2), DOG); g.set(at(0, 4), MARK);
+  assert.equal(g.clear(), true);
+  assert.ok(g.cells.every(v => v === EMPTY));
+  assert.equal(g.view(at(2, 3)), 'empty'); // Auto-Pfote verschwindet mit dem Doggy
+  assert.equal(g.undo(), true);
+  assert.equal(g.cells[at(2, 2)], DOG);
+  assert.equal(g.cells[at(0, 4)], MARK);
+  assert.equal(g.redo(), true);
+  assert.ok(g.cells.every(v => v === EMPTY));
+});

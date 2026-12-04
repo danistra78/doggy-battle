@@ -83,7 +83,7 @@ button { font-family: inherit; }
 .btn.big { width: 220px; height: 96px; border-radius: 48px; font-size: 56px; color: #fff;
   background: linear-gradient(135deg, #7c6cff, #a78bfa); box-shadow: 0 10px 24px rgba(124, 108, 255, 0.45); }
 @media (max-width: 480px) { .btn.big { width: 180px; height: 80px; border-radius: 40px; font-size: 46px; } }
-#game .board-wrap { flex: 1; align-items: center; min-height: 0; }
+#game .board-wrap { flex: 1; align-items: center; min-height: 0; position: relative; }
 #start svg.board.preview { --side: min(40vw, 30vh); width: var(--side); height: var(--side); margin: 0; pointer-events: none; }
 .actions { display: flex; gap: 12px; }
 .dots { display: grid; grid-template-columns: repeat(var(--cols, 5), auto); gap: 10px; justify-content: center; }
@@ -94,6 +94,12 @@ button { font-family: inherit; }
   .topbar .btn { width: 52px; height: 52px; min-width: 48px; min-height: 48px; font-size: 26px; }
   .dots { gap: 6px; }
   .dot { width: 14px; height: 14px; }
+}
+/* fünf Knöpfe brauchen die ganze Breite: Punkte in eine eigene Zeile darunter */
+@media (max-width: 600px) {
+  :root { --bar: 100px; }
+  .topbar { flex-wrap: wrap; align-content: center; row-gap: 8px; }
+  .topbar .dots { order: 1; flex-basis: 100%; }
 }
 .dot { width: 18px; height: 18px; border-radius: 50%; border: 0; background: #c9c2f5; }
 .dot.on { background: #7c6cff; }
@@ -106,13 +112,21 @@ button { font-family: inherit; }
 }
 svg.board.locked { pointer-events: none; }
 .next {
-  position: absolute; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  /* mitten aufs gelöste Brett */
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   animation: pop 0.5s ease-out;
 }
-.next:active { transform: translateX(-50%) scale(0.94); }
-@keyframes pop { from { opacity: 0; transform: translateX(-50%) scale(0.6); } }
+.next:active { transform: translate(-50%, -50%) scale(0.94); }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); } }
 @keyframes fade-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .next { animation-name: fade-in; } }
+
+/* Knopf-Symbole (Sprite in index.html) */
+.ico { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
+.btn.big .ico { width: 48px; height: 48px; stroke-width: 2.8; }
+.btn.big.yes { background: linear-gradient(135deg, #2fb380, #6fd6b3); box-shadow: 0 10px 24px rgba(47, 179, 128, 0.4); }
+.btn.big.no { background: linear-gradient(135deg, #f0607f, #ff9db5); box-shadow: 0 10px 24px rgba(240, 96, 127, 0.4); }
+.ask-q .ico { width: 96px; height: 96px; stroke-width: 2.2; color: #7c6cff; }
 
 /* Halten: Knopf füllt sich, solange der Finger drauf bleibt */
 .btn.hold { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -155,9 +169,10 @@ dialog.info[open] { display: flex; flex-direction: column; }
 @media (max-height: 480px) { .title, .mascot { display: none; } }
 .info-body { max-height: 100%; overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain;
   -webkit-user-select: text; user-select: text; font-size: 18px; line-height: 1.45; }
-.info-lang { display: flex; gap: 12px; justify-content: center; align-items: center; }
+.info-lang { display: flex; gap: 6px; justify-content: center; align-items: center; }
 .btn.info-x { margin-left: auto; }
 .info-lang .lang:first-child { margin-left: auto; }
+.menu-btn.lang { padding: 0 12px; white-space: nowrap; }
 .menu-btn.lang.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .info-title { margin: 8px 0 0; font-size: 30px; text-align: center; }
 .info-sub { margin: 0; text-align: center; }

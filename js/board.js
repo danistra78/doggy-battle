@@ -1,12 +1,11 @@
 // SVG-Gitter: Darstellung und Touch-Eingabe. Zeichnet nur; Spielzustand liegt in Game.
 import { PALETTE, PATTERNS, assignColors } from './palette.js';
 import { regionMap } from './rules.js';
-import { regionOutline, cellAt, classifyGesture } from './geometry.js';
+import { cellAt, classifyGesture } from './geometry.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const CELL = 100;
 const LINE = '#4a4a4a';
-const BORDER = '#3b3366';
 const GAP = 8; // Lücke zwischen den Kacheln
 const TILE_R = 14; // Eckenradius der Kacheln (Bereichsrand 18 minus halbe Lücke)
 
@@ -88,10 +87,6 @@ export function createBoard(svgEl, game, opts = {}) {
     b.textContent = '⚠️';
     groups.push(g); texts.push(t); badges.push(b);
   }
-
-  // dicke Bereichsgrenzen
-  const borders = el('g', { fill: 'none', stroke: BORDER, 'stroke-width': 3, 'stroke-linejoin': 'round', 'pointer-events': 'none' }, svgEl);
-  colors.forEach((_, r) => el('path', { d: regionOutline(puzzle, r, CELL, 18) }, borders));
 
   // Overlay über allem (Rahmen, Symbole); render() fasst es nie an
   const overlay = el('g', { class: 'overlay', 'pointer-events': 'none' }, svgEl);
