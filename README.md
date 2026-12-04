@@ -1,4 +1,4 @@
-# Wuffi 🐶
+# WuffWuff 汪汪 🐶
 
 **Deutsch** · [English](#english)
 
@@ -45,7 +45,7 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
 - © 2026 Daniel Strathemeier. Lizenz: [GNU GPL 3.0 oder später](LICENSE). Weiterverwenden und verändern ist erlaubt;
   wer eine veränderte Version weitergibt, muss sie unter derselben Lizenz mit offenem Quellcode weitergeben.
-- Der Name «Wuffi» und das Logo sind nicht Teil der GPL-Lizenz. Veränderte Versionen müssen einen anderen Namen tragen.
+- Der Name «WuffWuff / 汪汪» und das Logo sind nicht Teil der GPL-Lizenz. Veränderte Versionen müssen einen anderen Namen tragen.
 
 ---
 
@@ -91,7 +91,7 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
   Emoji come from each device’s system font.
 - © 2026 Daniel Strathemeier. Licence: [GNU GPL 3.0 or later](LICENSE). You may reuse and modify it;
   anyone who distributes a modified version must do so under the same licence, with the source code.
-- The name “Wuffi” and the logo are not covered by the GPL. Modified versions must use a different name.
+- The name “WuffWuff / 汪汪” and the logo are not covered by the GPL. Modified versions must use a different name.
 
 ---
 
