@@ -5,7 +5,7 @@ const SOURCE = 'https://github.com/danistra78/pfoetli';
 
 export const TEXTS = {
   de: {
-    title: 'Wuffi',
+    title: 'WuffWuff',
     subtitle: 'Logikrätsel mit Hunden',
     close: 'Schliessen',
     sections: [
@@ -47,7 +47,7 @@ export const TEXTS = {
     source: 'Quellcode auf GitHub (GPL 3.0)',
   },
   en: {
-    title: 'Wuffi',
+    title: 'WuffWuff',
     subtitle: 'A logic puzzle with dogs',
     close: 'Close',
     sections: [
@@ -89,7 +89,7 @@ export const TEXTS = {
     source: 'Source code on GitHub (GPL 3.0)',
   },
   zh: {
-    title: 'Wuffi',
+    title: '汪汪 WuffWuff',
     subtitle: '小狗逻辑谜题',
     close: '关闭',
     sections: [
