@@ -22,7 +22,11 @@ export class Game {
     for (const fn of this.listeners) fn();
   }
 
-  onChange(fn) { this.listeners.push(fn); }
+  // liefert eine Abmeldefunktion
+  onChange(fn) {
+    this.listeners.push(fn);
+    return () => { this.listeners = this.listeners.filter((f) => f !== fn); };
+  }
 
   view(i) {
     const v = this.cells[i];
@@ -33,11 +37,12 @@ export class Game {
 
   tap(i) {
     const v = this.view(i);
-    const next = v === 'empty' ? MARK : v === 'dog' ? EMPTY : v === 'mark' ? DOG : DOG;
+    const next = v === 'empty' ? MARK : v === 'dog' ? EMPTY : DOG;
     this.set(i, next);
   }
 
   set(i, value) {
+    this.endSwipe();
     const old = this.cells[i];
     if (old === value) return;
     this.cells[i] = value;
@@ -54,6 +59,7 @@ export class Game {
     this._changed();
   }
 
+  // schliesst einen offenen Wisch als eigenen Zug ab (auch vor jedem anderen Zug)
   endSwipe() {
     if (this.swipe && this.swipe.length) this._push(this.swipe);
     this.swipe = null;
@@ -67,6 +73,7 @@ export class Game {
 
   // alle 🐾 und 🐶 weg, als ein Zug (↩️ holt alles zurück)
   clear() {
+    this.endSwipe();
     const entry = [];
     this.cells.forEach((v, i) => { if (v !== EMPTY) entry.push([i, v, EMPTY]); });
     if (!entry.length) return false;
@@ -77,6 +84,7 @@ export class Game {
   }
 
   undo() {
+    this.endSwipe();
     const entry = this.undoStack.pop();
     if (!entry) return false;
     for (let k = entry.length - 1; k >= 0; k--) this.cells[entry[k][0]] = entry[k][1];
@@ -86,6 +94,7 @@ export class Game {
   }
 
   redo() {
+    this.endSwipe();
     const entry = this.redoStack.pop();
     if (!entry) return false;
     for (const [i, , v] of entry) this.cells[i] = v;

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
+import { APP_VERSION } from '../js/version.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const sw = readFileSync(join(root, 'sw.js'), 'utf8');
@@ -38,6 +39,6 @@ test('alle Rätsel, index.html, Manifest und Icons sind gelistet', () => {
   }
 });
 
-test('Cache-Name ist gesetzt', () => {
-  assert.match(sw, /const CACHE = 'doggy-v\d+';/);
+test('APP_VERSION passt zum Cache-Namen', () => {
+  assert.match(sw, new RegExp(`const CACHE = 'doggy-v${APP_VERSION}';`));
 });

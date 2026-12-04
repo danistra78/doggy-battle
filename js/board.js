@@ -106,14 +106,17 @@ export function createBoard(svgEl, game, opts = {}) {
     }
   }
 
+  const playTimers = new Map(); // "i:cls" -> Timer; ein Neustart löscht den alten
   const play = (cells, cls, ms) => {
     for (const i of cells) {
       const g = groups[i];
       if (!g) continue;
+      const key = `${i}:${cls}`;
+      clearTimeout(playTimers.get(key));
       g.classList.remove(cls);
       void g.getBoundingClientRect(); // Animation neu starten
       g.classList.add(cls);
-      setTimeout(() => g.classList.remove(cls), ms);
+      playTimers.set(key, setTimeout(() => g.classList.remove(cls), ms));
     }
   };
   const wiggle = (cells) => play(cells, 'wiggle', 600);
@@ -157,10 +160,11 @@ export function createBoard(svgEl, game, opts = {}) {
     groups.forEach((g) => { if (g.classList.contains('dog')) g.style.animationDelay = `${(k++) * 120}ms`; });
     svgEl.classList.add('celebrate');
     clearTimeout(celebrateTimer);
+    // 3 × 0,9 s (css celebrate) plus Verzögerung des letzten Doggys
     celebrateTimer = setTimeout(() => {
       svgEl.classList.remove('celebrate');
       groups.forEach((g) => { g.style.animationDelay = ''; });
-    }, 3000);
+    }, 2700 + k * 120);
     confetti();
   }
 
@@ -226,6 +230,7 @@ export function createBoard(svgEl, game, opts = {}) {
     destroyed = true;
     ac.abort();
     clearTimeout(celebrateTimer);
+    playTimers.forEach(clearTimeout);
     clearConfetti();
     svgEl.classList.remove('celebrate', 'board');
     svgEl.replaceChildren();

@@ -1,4 +1,4 @@
-const CACHE = 'doggy-v26';
+const CACHE = 'doggy-v27';
 const FILES = [
   './',
   './index.html',
@@ -52,5 +52,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+  // Navigation mit ?… (z.B. Start-URL mit Parametern): offline trotzdem die App-Seite
+  const ignoreSearch = e.request.mode === 'navigate';
+  e.respondWith(caches.match(e.request, { ignoreSearch }).then((hit) => hit || fetch(e.request)));
 });
