@@ -9,7 +9,7 @@
 Logikrätsel mit Hunden für Kinder ab etwa 6 Jahren, gemacht fürs iPad. Spielbar ohne Lesen,
 mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geht.
 
-👉 **Spielen:** https://danistra78.github.io/wuffwuff/
+👉 **Spielen:** https://wuffwuff.online/
 
 ## So wird gespielt
 
@@ -18,7 +18,7 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
 - Antippen: leer → 🐾 (hier ist sicher kein Doggy) → 🐶 → leer. Über mehrere leere Felder wischen setzt dort überall 🐾.
 - ↩️ nimmt den letzten Zug zurück, ↪️ holt ihn wieder. 🧹 leert das ganze Brett (↩️ holt alles zurück). 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
 - Verstösst ein Doggy gegen eine Regel, wackelt er und knurrt.
-- Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 10×10.
+- Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 12×12; ab 12×12 geht es endlos weiter.
 
 ## Für Eltern
 
@@ -56,7 +56,7 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 A logic puzzle with dogs for children aged about 6 and up, made for the iPad. Playable without reading,
 with patterns in addition to colours so it also works with red-green colour vision deficiency.
 
-👉 **Play:** https://danistra78.github.io/wuffwuff/
+👉 **Play:** https://wuffwuff.online/
 
 ### How to play
 
@@ -65,7 +65,7 @@ with patterns in addition to colours so it also works with red-green colour visi
 - Tap a square: empty → 🐾 (definitely no doggy here) → 🐶 → empty. Swipe across several empty squares to put 🐾 on all of them.
 - ↩️ undoes the last move, ↪️ redoes it. 🧹 clears the whole board (↩️ brings it all back). 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
 - A doggy that breaks a rule wiggles and growls.
-- After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 10×10.
+- After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 12×12; from 12×12 on it continues endlessly.
 
 ### For parents
 
