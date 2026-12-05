@@ -18,6 +18,13 @@ const HINT_DELAY_MS = 1100;
 const storage = (() => { try { return localStorage; } catch { return null; } })();
 const pools = {};
 let save = load(storage);
+// Noch kein Rätsel gespeichert = erster Start auf diesem Gerät (buildGame speichert sofort eins)
+const firstStart = storage && !save.current;
+
+// Anonymer Zähler, nur der Ereignisname (siehe zaehler.php); offline oder ohne PHP scheitert er still
+function count(event) {
+  try { navigator.sendBeacon?.('zaehler.php', event); } catch { /* egal */ }
+}
 let game = null, board = null, prevBad = new Set(), solved = false, hintTimer = 0;
 let previewBoard = null;
 let stopTutorial = null, playing = false, introSeen = null; // introSeen: Rätsel-ID, dessen Regel-Animation lief
@@ -107,7 +114,9 @@ function onSolved() {
   solved = true;
   endTutorial();
   clearTimeout(hintTimer);
+  const done = save.section;
   save = advance(save);
+  if (save.section !== done) count(`abschnitt-${done}`);
   store(storage, save);
   $('board').classList.add('locked');
   board.celebrate();
@@ -239,6 +248,8 @@ async function init() {
     initSound(() => save.settings.sound);
     await loadPools();
     buildGame();
+    if (firstStart) count('neu');
+    count('start');
     setupHome();
     setupRestart();
     $('info').addEventListener('click', () => openInfo());

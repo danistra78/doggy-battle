@@ -9,7 +9,7 @@
 Logikrätsel mit Hunden für Kinder ab etwa 6 Jahren, gemacht fürs iPad. Spielbar ohne Lesen,
 mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geht.
 
-👉 **Spielen:** https://danistra78.github.io/wuffwuff/
+👉 **Spielen:** https://wuffwuff.online/
 
 ## So wird gespielt
 
@@ -18,7 +18,7 @@ mit Mustern zusätzlich zu den Farben, damit es auch bei Rot-Grün-Schwäche geh
 - Antippen: leer → 🐾 (hier ist sicher kein Doggy) → 🐶 → leer. Über mehrere leere Felder wischen setzt dort überall 🐾.
 - ↩️ nimmt den letzten Zug zurück, ↪️ holt ihn wieder. 🧹 leert das ganze Brett (↩️ holt alles zurück). 💡 zeigt einen Fehler an oder lässt den nächsten logischen Schritt kurz blinken und setzt ihn dann selbst.
 - Verstösst ein Doggy gegen eine Regel, wackelt er und knurrt.
-- Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 10×10.
+- Nach jedem gelösten Rätsel startet ▶️ das nächste. Das Gitter wächst nach und nach von 4×4 bis 12×12; ab 12×12 geht es endlos weiter.
 
 ## Für Eltern
 
@@ -36,10 +36,12 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 ## Hinweise
 
 - Privates, kostenloses Hobbyprojekt: keine Werbung, keine Käufe, kein Konto.
-- Die App sammelt keine Daten. Der Spielstand liegt nur im Browser des Geräts (localStorage);
+- Anonyme Zählung: Die App meldet per `zaehler.php` die Ereignisse «neu» (erster Start auf dem Gerät), «start» und
+  «abschnitt-N» (Abschnitt geschafft). Gespeichert werden nur Datum und Ereignis, keine IP-Adresse, kein Cookie.
+- Der Spielstand liegt nur im Browser des Geräts (localStorage);
   wer die Browserdaten löscht, setzt ihn zurück.
-- Die Seite wird über den Hosting-Dienst GitHub Pages ausgeliefert. Beim Abrufen der Seite und ihrer Updates verarbeitet GitHub technisch nötige Zugriffsdaten
-  (z.B. die IP-Adresse), siehe [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+- wuffwuff.online liegt bei 1aHosting, die Kopie auf github.io bei GitHub Pages. Beim Abrufen der Seite und ihrer Updates verarbeitet
+  der Hosting-Dienst technisch nötige Zugriffsdaten (z.B. die IP-Adresse), siehe auch [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - Ohne Gewähr: keine Garantie für Fehlerfreiheit oder Verfügbarkeit, Nutzung auf eigene Verantwortung.
 - Das Spielprinzip folgt dem bekannten Rätseltyp «Star Battle»; keine Verbindung zu dessen Urhebern oder Verlagen.
   Die Emoji stammen aus der Systemschrift des jeweiligen Geräts.
@@ -54,7 +56,7 @@ Seite in Safari öffnen, Teilen → «Zum Home-Bildschirm». Danach startet das 
 A logic puzzle with dogs for children aged about 6 and up, made for the iPad. Playable without reading,
 with patterns in addition to colours so it also works with red-green colour vision deficiency.
 
-👉 **Play:** https://danistra78.github.io/wuffwuff/
+👉 **Play:** https://wuffwuff.online/
 
 ### How to play
 
@@ -63,7 +65,7 @@ with patterns in addition to colours so it also works with red-green colour visi
 - Tap a square: empty → 🐾 (definitely no doggy here) → 🐶 → empty. Swipe across several empty squares to put 🐾 on all of them.
 - ↩️ undoes the last move, ↪️ redoes it. 🧹 clears the whole board (↩️ brings it all back). 💡 points out a mistake, or briefly highlights the next logical step and then makes it for you.
 - A doggy that breaks a rule wiggles and growls.
-- After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 10×10.
+- After each solved puzzle, ▶️ starts the next one. The grid grows step by step from 4×4 to 12×12; from 12×12 on it continues endlessly.
 
 ### For parents
 
@@ -82,10 +84,12 @@ Open the page in Safari, Share → “Add to Home Screen”. The game then start
 ### Disclaimer
 
 - Private, free hobby project: no ads, no purchases, no account.
-- The app collects no data. Progress is stored only in the device’s browser (localStorage);
+- Anonymous counting: via `zaehler.php` the app reports the events “neu” (first start on the device), “start” and
+  “abschnitt-N” (section completed). Only the date and the event are stored: no IP address, no cookie.
+- Progress is stored only in the device’s browser (localStorage);
   clearing the browser data resets it.
-- The site is served by GitHub Pages, which processes technically necessary access data
-  (such as the IP address); see the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+- wuffwuff.online is hosted by 1aHosting, the copy on github.io by GitHub Pages; the hosting service processes technically necessary access data
+  (such as the IP address); see also the [GitHub Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - Provided “as is”, without any warranty of correctness or availability; use at your own risk.
 - The game follows the well-known puzzle type “Star Battle”; it is not affiliated with its creators or publishers.
   Emoji come from each device’s system font.
